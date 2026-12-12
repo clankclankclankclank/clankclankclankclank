@@ -1,29 +1,43 @@
-# clankclankclankclank
+<div align="center">
 
-I build browser-native tools, local-first software and open-source experiments.
+<img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/hero.svg?v=7" alt="clankclankclankclank — browser-native tools and local-first software" width="100%">
 
-My focus is on privacy, performance and making useful software accessible without unnecessary complexity.
+<br>
 
-## Selected projects
+<code>JavaScript</code> · <code>TypeScript</code> · <code>Rust</code> · <code>Python</code> · <code>C++</code>
 
-| Project | Focus |
-| :-- | :-- |
-| [Sketchify](https://github.com/clankclankclankclank/sketchify) | Creative tools |
-| [Inkhand](https://github.com/clankclankclankclank/inkhand) | Handwriting tools |
-| [Framecut](https://github.com/clankclankclankclank/Framecut) | Video tools |
-| [SRTstudio](https://github.com/clankclankclankclank/SRTstudio) | GPU-accelerated AI transcription |
-| [Viewramp](https://github.com/clankclankclankclank/viewramp) | Creator tools |
-| [Addrscan](https://github.com/clankclankclankclank/addrscan) | Blockchain risk intelligence |
-| [Spendbay](https://github.com/clankclankclankclank/spendbay) | Spending tools |
+<sub>WebAssembly · WebGL · FFmpeg · Whisper · CUDA · Cloudflare · Vercel</sub>
+
+</div>
+
+### Selected projects
+
+<div align="center">
+
+<a href="https://github.com/clankclankclankclank/sketchify"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/sketchify.svg?v=6" alt="sketchify" width="48%"></a>
+<a href="https://github.com/clankclankclankclank/inkhand"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/inkhand.svg?v=6" alt="inkhand" width="48%"></a>
+<a href="https://github.com/clankclankclankclank/Framecut"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/framecut.svg?v=6" alt="Framecut" width="48%"></a>
+<a href="https://github.com/clankclankclankclank/SRTstudio"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/srtstudio.svg?v=6" alt="SRTstudio" width="48%"></a>
+<a href="https://github.com/clankclankclankclank/viewramp"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/viewramp.svg?v=6" alt="viewramp" width="48%"></a>
+<a href="https://github.com/clankclankclankclank/addrscan"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/addrscan.svg?v=6" alt="addrscan" width="48%"></a>
+<a href="https://github.com/clankclankclankclank/spendbay"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/spendbay.svg?v=6" alt="spendbay" width="48%"></a>
+
+<br>
 
 [Explore all repositories](https://github.com/clankclankclankclank?tab=repositories)
 
-## Stack
+</div>
 
-**Languages** — JavaScript, TypeScript, Rust, Python, C++  
-**Technologies** — WebAssembly, WebGL, FFmpeg, Whisper, CUDA, Node.js  
-**Infrastructure** — GitHub Actions, Vercel, Cloudflare
+### Activity
 
----
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/output/github-snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/output/github-snake.svg">
+  <img alt="Animated contribution snake" src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/output/github-snake-dark.svg" width="100%">
+</picture>
 
 <sub>Build useful things. Keep them simple. Ship often.</sub>
+
+</div>
