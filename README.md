@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/hero.svg?v=7" alt="clankclankclankclank — browser-native tools and local-first software" width="100%">
+<img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/hero.svg?v=8" alt="clankclankclankclank" width="100%">
 
 <br>
 
@@ -21,6 +21,7 @@
 <a href="https://github.com/clankclankclankclank/viewramp"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/viewramp.svg?v=6" alt="viewramp" width="48%"></a>
 <a href="https://github.com/clankclankclankclank/addrscan"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/addrscan.svg?v=6" alt="addrscan" width="48%"></a>
 <a href="https://github.com/clankclankclankclank/spendbay"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/spendbay.svg?v=6" alt="spendbay" width="48%"></a>
+<a href="https://github.com/clankclankclankclank/framegrep"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/framegrep.svg?v=1" alt="framegrep" width="48%"></a>
 
 <br>
 
@@ -37,7 +38,5 @@
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/output/github-snake.svg">
   <img alt="Animated contribution snake" src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/output/github-snake-dark.svg" width="100%">
 </picture>
-
-<sub>Build useful things. Keep them simple. Ship often.</sub>
 
 </div>
