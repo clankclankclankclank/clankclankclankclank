@@ -1,4 +1,4 @@
-name: Generate contribution snake
+name: Draw contribution breakout
 on:
   schedule:
     - cron: "0 */12 * * *"
@@ -8,15 +8,14 @@ on:
 permissions:
   contents: write
 jobs:
-  snake:
+  breakout:
     runs-on: ubuntu-latest
     steps:
-      - uses: Platane/snk/svg-only@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/github-snake.svg
-            dist/github-snake-dark.svg?palette=github-dark
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tools -p 'test_*.py'
+      - run: python3 tools/breakout.py ${{ github.repository_owner }} dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
