@@ -1,45 +1,24 @@
-<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/name-dark.svg">
+  <img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/name-light.svg" alt="clankclankclankclank" width="828">
+</picture>
 
-<img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/hero.svg?v=9" alt="clankclankclankclank" width="100%">
+Swift, Rust, Python, TypeScript and JavaScript. Mostly Mac apps, video tools and web components.
 
-<br>
+### Projects
 
-<code>JavaScript</code> · <code>TypeScript</code> · <code>Rust</code> · <code>Python</code> · <code>Swift</code> · <code>C++</code>
+<a href="https://github.com/clankclankclankclank/supernotch"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/supernotch-dark.svg"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/supernotch-light.svg" alt="SuperNotch" width="408"></picture></a>
+<a href="https://github.com/clankclankclankclank/Framecut"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/framecut-dark.svg"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/framecut-light.svg" alt="Framecut" width="408"></picture></a>
+<a href="https://github.com/clankclankclankclank/persona-ui"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/persona-ui-dark.svg"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/persona-ui-light.svg" alt="Persona UI" width="408"></picture></a>
+<a href="https://github.com/clankclankclankclank/framegrep"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/framegrep-dark.svg"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/framegrep-light.svg" alt="framegrep" width="408"></picture></a>
+<a href="https://github.com/clankclankclankclank/SRTstudio"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/srtstudio-dark.svg"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/srtstudio-light.svg" alt="SRT Studio" width="408"></picture></a>
+<a href="https://github.com/clankclankclankclank/gazefar"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/gazefar-dark.svg"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/gazefar-light.svg" alt="GazeFar" width="408"></picture></a>
 
-<sub>WebAssembly · WebGL · Metal · FFmpeg · Whisper · CUDA · SwiftUI · Cloudflare · Vercel</sub>
-
-</div>
-
-### Selected projects
-
-<div align="center">
-
-<a href="https://github.com/clankclankclankclank/Framecut"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/framecut.svg?v=7" alt="Framecut" width="48%"></a>
-<a href="https://github.com/clankclankclankclank/framegrep"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/framegrep.svg?v=2" alt="framegrep" width="48%"></a>
-<a href="https://github.com/clankclankclankclank/SRTstudio"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/srtstudio.svg?v=7" alt="SRT Studio" width="48%"></a>
-<a href="https://github.com/clankclankclankclank/stemfold"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/stemfold.svg?v=1" alt="Stemfold" width="48%"></a>
-<a href="https://github.com/clankclankclankclank/supernotch"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/supernotch.svg?v=3" alt="SuperNotch" width="48%"></a>
-<a href="https://github.com/clankclankclankclank/inkhand"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/inkhand.svg?v=7" alt="Inkhand" width="48%"></a>
-<a href="https://github.com/clankclankclankclank/sketchify"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/sketchify.svg?v=7" alt="Sketchify" width="48%"></a>
-<a href="https://github.com/clankclankclankclank/addrscan"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/addrscan.svg?v=7" alt="Addrscan" width="48%"></a>
-<a href="https://github.com/clankclankclankclank/viewramp"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/viewramp.svg?v=7" alt="Viewramp" width="48%"></a>
-<a href="https://github.com/clankclankclankclank/gazefar"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/gazefar.svg?v=1" alt="GazeFar" width="48%"></a>
-<a href="https://github.com/clankclankclankclank/spendbay"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/spendbay.svg?v=7" alt="Spendbay" width="48%"></a>
-
-<br>
-
-[Explore all repositories](https://github.com/clankclankclankclank?tab=repositories)
-
-</div>
+[All repositories](https://github.com/clankclankclankclank?tab=repositories)
 
 ### Activity
 
-<div align="center">
-
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/output/github-snake-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/output/github-snake.svg">
-  <img alt="Animated contribution snake" src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/output/github-snake-dark.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/output/breakout-dark.svg">
+  <img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/output/breakout.svg" alt="A game of breakout that clears my last year of GitHub contributions" width="820">
 </picture>
-
-</div>
