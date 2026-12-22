@@ -18,7 +18,7 @@
 <a href="https://github.com/clankclankclankclank/framegrep"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/framegrep.svg?v=2" alt="framegrep" width="48%"></a>
 <a href="https://github.com/clankclankclankclank/SRTstudio"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/srtstudio.svg?v=7" alt="SRT Studio" width="48%"></a>
 <a href="https://github.com/clankclankclankclank/stemfold"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/stemfold.svg?v=1" alt="Stemfold" width="48%"></a>
-<a href="https://github.com/clankclankclankclank/supernotch"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/supernotch.svg?v=1" alt="SuperNotch" width="48%"></a>
+<a href="https://github.com/clankclankclankclank/supernotch"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/supernotch.svg?v=2" alt="SuperNotch" width="48%"></a>
 <a href="https://github.com/clankclankclankclank/inkhand"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/inkhand.svg?v=7" alt="Inkhand" width="48%"></a>
 <a href="https://github.com/clankclankclankclank/sketchify"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/sketchify.svg?v=7" alt="Sketchify" width="48%"></a>
 <a href="https://github.com/clankclankclankclank/addrscan"><img src="https://raw.githubusercontent.com/clankclankclankclank/clankclankclankclank/main/assets/cards/addrscan.svg?v=7" alt="Addrscan" width="48%"></a>
