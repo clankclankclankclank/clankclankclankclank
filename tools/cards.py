@@ -11,6 +11,7 @@ FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
 THEMES = {"light": ("#f6f8fa", "#d1d9e0", "#1f2328", "#59636e"),
           "dark": ("#151b23", "#3d444d", "#f0f6fc", "#9198a1")}
 CARDS = [
+    ("react-juice.svg", "React Juice", "Animated React components that take on", "your theme. Copy the code or install it.", "TypeScript"),
     ("supernotch.svg", "SuperNotch", "Music, AI limits and your GitHub graph,", "tucked into the Mac notch.", "Swift"),
     ("framecut.png", "Framecut", "A video editor that runs on your machine,", "with GPU effects and ProRes export.", "Rust"),
     ("persona-ui.svg", "Persona UI", "86 loud, angular React components", "you copy into your own project.", "TypeScript"),
