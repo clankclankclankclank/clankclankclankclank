@@ -15,7 +15,6 @@ CARDS = [
     ("supernotch.svg", "SuperNotch", "Music, AI limits and your GitHub graph,", "tucked into the Mac notch.", "Swift"),
     ("framecut.png", "Framecut", "A video editor that runs on your machine,", "with GPU effects and ProRes export.", "Rust"),
     ("persona-ui.svg", "Persona UI", "86 loud, angular React components", "you copy into your own project.", "TypeScript"),
-    ("framegrep.svg", "framegrep", "Search hours of footage by what you see", "and what’s said.", "Python"),
     ("srtstudio.png", "SRT Studio", "Transcribe audio and edit the subtitles,", "in the browser or on Windows.", "Python"),
     ("gazefar.png", "GazeFar", "A 20-second eye break every 20 minutes,", "in about 1,000 lines of Swift.", "Swift"),
 ]
