@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/harumasa/harumasa/main/assets/banner.svg" alt="harumasa. Mostly Mac apps, video tools and web components. Swift, Rust, Python, TypeScript and JavaScript." width="828">
+<img src="https://raw.githubusercontent.com/harumasa/harumasa/main/assets/banner.svg" alt="harumasa. Mostly Mac apps, video tools and web components. I also run several websites. Swift, Rust, Python, TypeScript and JavaScript." width="828">
 
 <h3><img src="https://raw.githubusercontent.com/harumasa/harumasa/main/assets/projects.svg" alt="Projects" width="828"></h3>
 

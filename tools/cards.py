@@ -11,7 +11,7 @@ from pathlib import Path
 
 NAVY, PANEL, LINE, WHITE, MUTED, FROST, YELLOW = "#0d1222", "#161d33", "#2a3a5c", "#eef1f6", "#a3adc6", "#8fd8ff", "#ffd02b"
 NAME = "harumasa"
-INTRO = "Mostly Mac apps, video tools and web components."
+INTRO = "Mostly Mac apps, video tools and web components. I also run several websites."
 MORE = "All repositories"
 LANGUAGES = ["Swift", "Rust", "Python", "TypeScript", "JavaScript"]
 HEADINGS = ["Projects", "Activity"]
