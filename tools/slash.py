@@ -15,7 +15,7 @@ SWEEP, HOLD, FALL, GAP = .12, .2, .6, .45  # seconds: blade crossing, pause befo
 WAIT, RETURN = 1.3, 1.9  # seconds: full board before the first cut, refill at the end
 WAVE, RISE = .7, .4  # seconds: refill crossing the board, one square flying back up
 LEVELS = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"]
-EMPTY, SHADES = "#161f38", ("#27527a", "#3f86b5", "#66bbe6", "#b4e6ff")
+EMPTY, CUT, SHADES = "#161f38", "#ffd02b", ("#27527a", "#3f86b5", "#66bbe6", "#b4e6ff")
 
 
 def fetch(user, token):
@@ -102,10 +102,11 @@ def draw(days):
         nx, ny = math.sin(angle), -math.cos(angle)
         for name, sign in (("u", 1), ("d", -1)):
             gap = f"translate({sign * nx * 2.2:.1f}px,{sign * ny * 2.2:.1f}px)"
-            css.append(f"@keyframes {name}{i}{{0%,{percent(start)}{{opacity:1;transform:none}}{percent(start + .05)}{{opacity:1;transform:{gap}}}"
-                       f"{percent(start + HOLD)}{{opacity:1;transform:{gap};animation-timing-function:cubic-bezier(.5,0,.9,.6)}}"
-                       f"{percent(start + HOLD + FALL)}{{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}"
-                       f"{percent(start + HOLD + FALL + .01)},{percent(total - .02)}{{opacity:0;transform:none}}100%{{opacity:1;transform:none}}}}"
+            before, after = ("fill:var(--c);", f"fill:{CUT};") if name == "d" else ("", "")
+            css.append(f"@keyframes {name}{i}{{0%,{percent(start)}{{{before}opacity:1;transform:none}}{percent(start + .03)}{{{after}opacity:1;transform:{gap}}}"
+                       f"{percent(start + HOLD)}{{{after}opacity:1;transform:{gap};animation-timing-function:cubic-bezier(.5,0,.9,.6)}}"
+                       f"{percent(start + HOLD + FALL)}{{{after}opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}"
+                       f"{percent(start + HOLD + FALL + .01)},{percent(total - .02)}{{{before}opacity:0;transform:none}}100%{{{before}opacity:1;transform:none}}}}"
                        f".{name}{i}{{animation-name:{name}{i}}}")
         first, last = hit[0][0] - 46, hit[-1][0] + 46
         length = last - first
@@ -114,7 +115,7 @@ def draw(days):
             for name, part in zip("ud", halves(cell, x, y, angle)):
                 push = (1 if name == "u" else -1) * nx * 16 + rng.uniform(-9, 9)
                 points = " ".join(f"{px:.1f},{py:.1f}" for px, py in part)
-                pieces.append(f'<polygon class="p {name}{i}" style="--x:{push:.0f}px;--y:{rng.uniform(70, 115):.0f}px;--r:{rng.uniform(-150, 150):.0f}deg;'
+                pieces.append(f'<polygon class="p {name}{i}" style="--c:{SHADES[targets[cell] - 1]};--x:{push:.0f}px;--y:{rng.uniform(70, 115):.0f}px;--r:{rng.uniform(-150, 150):.0f}deg;'
                               f'animation-delay:{delay:.3f}s" points="{points}" fill="{SHADES[targets[cell] - 1]}"/>')
         css.append(f"@keyframes s{i}{{0%,{percent(start)}{{transform:scale(0,1);opacity:1}}{percent(start + SWEEP)}{{transform:scale(1,1);opacity:1}}"
                    f"{percent(start + SWEEP + .28)},100%{{transform:scale(1,0);opacity:1}}}}.s{i}{{animation-name:s{i}}}")

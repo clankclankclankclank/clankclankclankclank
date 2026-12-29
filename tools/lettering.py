@@ -3,17 +3,17 @@
 GitHub shows SVGs without web fonts, so the letters have to be shapes. Only needed when
 the wording changes, and only on a Mac:
   swiftc -O tools/glyph.swift -o /tmp/glyph
-  python3 tools/lettering.py /tmp/glyph barlow-condensed-latin-800-italic.woff2 barlow-latin-500-normal.woff2
-Fonts: Barlow Condensed and Barlow, both SIL Open Font License.
+  python3 tools/lettering.py /tmp/glyph barlow-condensed-latin-800-italic.woff2 barlow-latin-500-normal.woff2 jetbrains-mono-latin-600-normal.woff2
+Fonts: Barlow Condensed, Barlow and JetBrains Mono, all SIL Open Font License.
 """
 import json
 import subprocess
 import sys
 from pathlib import Path
 
-from cards import CARDS, HEADINGS, INTRO, MORE, NAME
+from cards import CARDS, HEADINGS, INTRO, MORE, NAME, TERMINAL
 
-glyph, display, body = sys.argv[1:]
+glyph, display, body, mono = sys.argv[1:]
 letters = {}
 
 
@@ -23,14 +23,16 @@ def add(kind, text, font, weight, width, size, tracking):
     letters[f"{kind}:{text}"] = [float(advance), path]
 
 
-add("name", NAME.upper(), display, 800, 100, 137, -.5)
-add("six", "06", display, 800, 100, 350, -8)
-add("intro", INTRO, body, 500, 100, 19.5, 0)
+add("name", NAME.upper(), display, 800, 100, 137, 0)
+add("six", "06", display, 800, 100, 392, -10)
+add("intro", INTRO, body, 500, 100, 18.5, 0)
 add("more", MORE, display, 800, 100, 21, .3)
 for text in HEADINGS:
     add("heading", text, display, 800, 100, 27, .3)
-for _, name, line1, line2, *_ in CARDS:
-    add("title", name, display, 800, 100, 32, .3)
-    add("line", line1, body, 500, 100, 15, 0)
-    add("line", line2, body, 500, 100, 15, 0)
+for _, name, lines, _ in CARDS:
+    add("title", name, display, 800, 100, 33, .3)
+    for line in lines:
+        add("line", line, body, 500, 100, 15, 0)
+for words, _ in TERMINAL:
+    add("mono", words, mono, 600, 100, 11, -.2)
 Path("tools/lettering.json").write_text(json.dumps(letters, indent=0))
