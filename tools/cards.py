@@ -124,12 +124,19 @@ def project_logo(name, x, y, size):
 
 def card(logo, name, lines, language):
     shot = Path("assets/shots") / f"{Path(logo).stem}.jpg"
-    if shot.exists():
+    film = shot.with_stem(f"{shot.stem}-frames")
+    style = ""
+    if film.exists():
+        # 144 frames in a 12 by 12 sheet, 8 seconds: across for each frame, down for each row.
+        style = (f"<style>.x{{animation:x .66667s steps(12) infinite}}.y{{animation:y 8s steps(12) infinite}}"
+                 f"@keyframes x{{to{{transform:translateX(-{170 * 12}px)}}}}@keyframes y{{to{{transform:translateY(-{141 * 12}px)}}}}{STILL}</style>")
+        art = f'<g class="y"><g class="x">{picture(film, 238, 0, 170 * 12).replace(f'height="{170 * 12}"', f'height="{141 * 12}" preserveAspectRatio="none"')}</g></g>'
+    elif shot.exists():
         art = picture(shot, 238, 0, 170).replace('height="170"', 'height="141"')
     else:
         art = '<path d="M230 0H408V141H230Z" fill="#17133a"/>' + "".join(
             text("mono", words, 274 - i * 6.5, 56 + i * 21, fill) for i, (words, fill) in enumerate(TERMINAL))
-    return svg(408, 149, f"""<defs><clipPath id="a"><path d="M274 0H408V121L388 141H240Z"/></clipPath></defs>
+    return svg(408, 149, f"""{style}<defs><clipPath id="a"><path d="M274 0H408V121L388 141H240Z"/></clipPath></defs>
 <path d="M0 0H268L234 141H0Z" fill="{PANEL}"/><g clip-path="url(#a)">{art}</g>
 <path d="M370 0H408V36H361Z" fill="{NAVY}"/>{language_logo(language, 375, 6, 23)}
 {project_logo(logo, 18, 17, 48)}{text("title", name, 80, 52, WHITE)}{"".join(text("line", line, 19, 90 + i * 19, "#b4bfd8") for i, line in enumerate(lines))}""")
