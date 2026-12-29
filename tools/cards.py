@@ -15,14 +15,17 @@ INTRO = "Mostly Mac apps, video tools and web components."
 MORE = "All repositories"
 LANGUAGES = ["Swift", "Rust", "Python", "TypeScript", "JavaScript"]
 HEADINGS = ["Projects", "Activity"]
+# Two to a row, similar projects next to each other: web components, Mac apps, then video.
 CARDS = [
     ("react-juice.svg", "React Juice", "Animated React components that take on", "your theme. Copy the code or install it.", "TypeScript"),
+    ("persona-ui.svg", "Persona UI", "86 loud, angular React components", "you copy into your own project.", "TypeScript"),
     ("supernotch.svg", "SuperNotch", "Music, AI limits and your GitHub graph,", "tucked into the Mac notch.", "Swift"),
     ("stickymirror.png", "StickyMirror", "Keeps iPhone Mirroring on top of your", "other Mac windows while you work.", "Swift"),
-    ("persona-ui.svg", "Persona UI", "86 loud, angular React components", "you copy into your own project.", "TypeScript"),
-    ("srtstudio.png", "SRT Studio", "Transcribe audio and edit the subtitles,", "in the browser or on Windows.", "Python"),
     ("gazefar.png", "GazeFar", "A 20-second eye break every 20 minutes,", "in about 1,000 lines of Swift.", "Swift"),
+    ("srtstudio.png", "SRT Studio", "Transcribe audio and edit the subtitles,", "in the browser or on Windows.", "Python"),
 ]
+# Empty margin around the artwork inside each file, as a share of its width, so every logo shows at 60 px.
+MARGIN = {"stickymirror.png": 12 / 128, "persona-ui.svg": .03}
 STILL = "@media(prefers-reduced-motion:reduce){*{animation:none!important}}"
 
 
@@ -85,15 +88,17 @@ def banner():
     half = (f'<use href="#n" x="7" y="7" fill="#24507a"/><use href="#n" fill="url(#steel)"/>'
             '<g clip-path="url(#letters)" mask="url(#low)"><rect y="120" width="828" height="110" fill="url(#hatch)"/></g>')
     return svg(828, 424, f"""<style>
+.glow{{animation:glow 9s linear infinite}}.belt{{animation:belt 1.500s linear infinite}}@keyframes belt{{to{{transform:translateX(34px)}}}}
 .a,.b,.blade,.cut,.spark,.ghost{{animation:9s linear infinite}}
 .a{{animation-name:a;transform:translate(-13px,2.1px)}}.b{{animation-name:b;transform:translate(13px,-2.1px)}}
 .blade{{animation-name:blade}}.cut{{opacity:0;stroke-dasharray:900}}.c1{{animation-name:c1}}.c2{{animation-name:c2}}.c3{{animation-name:c3}}
 .spark{{opacity:0;transform-box:fill-box;transform-origin:center;animation-name:spark;animation-timing-function:cubic-bezier(.1,.7,.3,1)}}
 .ghost{{opacity:0}}.g1{{animation-name:g1}}.g2{{animation-name:g2}}
 .bolt{{fill:none;stroke:{WHITE};stroke-width:1.600;stroke-linejoin:bevel;opacity:0;animation:9s steps(1) infinite}}.z0{{animation-name:z0}}.z1{{animation-name:z1}}.z2{{animation-name:z2}}
-@keyframes a{{0%,8%{{transform:none;animation-timing-function:cubic-bezier(.1,.9,.2,1)}}11%{{transform:translate(-19px,3px)}}14%,95%{{transform:translate(-13px,2.1px);animation-timing-function:cubic-bezier(.7,0,.9,.4)}}97%,100%{{transform:none}}}}
-@keyframes b{{0%,8%{{transform:none;animation-timing-function:cubic-bezier(.1,.9,.2,1)}}11%{{transform:translate(19px,-3px)}}14%,95%{{transform:translate(13px,-2.1px);animation-timing-function:cubic-bezier(.7,0,.9,.4)}}97%,100%{{transform:none}}}}
-@keyframes blade{{0%,7%{{stroke-dashoffset:900;opacity:1;stroke-width:13}}8.200%{{stroke-dashoffset:0;opacity:1;stroke-width:13}}12%,94%{{stroke-dashoffset:0;opacity:1;stroke-width:3}}96%,100%{{stroke-dashoffset:0;opacity:0;stroke-width:0}}}}
+@keyframes a{{0%,8%{{transform:none;animation-timing-function:cubic-bezier(.1,.9,.2,1)}}11%{{transform:translate(-19px,3px)}}14%,87%{{transform:translate(-13px,2.1px);animation-timing-function:cubic-bezier(.65,0,.35,1)}}95%,100%{{transform:none}}}}
+@keyframes b{{0%,8%{{transform:none;animation-timing-function:cubic-bezier(.1,.9,.2,1)}}11%{{transform:translate(19px,-3px)}}14%,87%{{transform:translate(13px,-2.1px);animation-timing-function:cubic-bezier(.65,0,.35,1)}}95%,100%{{transform:none}}}}
+@keyframes blade{{0%,7%{{stroke-dashoffset:900;stroke-width:13}}8.200%{{stroke-dashoffset:0;stroke-width:13}}12%,86%{{stroke-dashoffset:0;stroke-width:3;animation-timing-function:cubic-bezier(.65,0,.35,1)}}94%,100%{{stroke-dashoffset:-900;stroke-width:3}}}}
+@keyframes glow{{0%,7.200%{{opacity:0}}8.500%{{opacity:.8}}14%,86%{{opacity:.45}}93%,100%{{opacity:0}}}}
 @keyframes c1{{0%,3%{{stroke-dashoffset:900;opacity:1}}4%{{stroke-dashoffset:0;opacity:1}}6%,100%{{stroke-dashoffset:-900;opacity:0}}}}
 @keyframes c2{{0%,4.200%{{stroke-dashoffset:-900;opacity:1}}5.200%{{stroke-dashoffset:0;opacity:1}}7.200%,100%{{stroke-dashoffset:900;opacity:0}}}}
 @keyframes c3{{0%,5.400%{{stroke-dashoffset:900;opacity:1}}6.400%{{stroke-dashoffset:0;opacity:1}}8.400%,100%{{stroke-dashoffset:-900;opacity:0}}}}
@@ -117,10 +122,10 @@ def banner():
 <filter id="glow" x="-5%" y="-60%" width="110%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
 <clipPath id="plate"><path d="M22 0H828V398L802 424H0V22Z"/></clipPath>
 <clipPath id="strip"><path d="M594 338H828V424H575Z"/></clipPath>
-<clipPath id="up"><path d="M-60 -60H900V100L-60 253.600Z"/></clipPath><clipPath id="down"><path d="M-60 253.600L900 100V424H-60Z"/></clipPath></defs>
+<clipPath id="up"><path d="M-60 -60H900V101L-60 254.600Z"/></clipPath><clipPath id="down"><path d="M-60 253.600L900 100V424H-60Z"/></clipPath></defs>
 <g clip-path="url(#plate)"><rect width="828" height="424" fill="url(#sky)"/>
 <g mask="url(#six)" opacity=".38">{text("six", "06", 262, 318, "url(#dots)")}</g>
-<path d="M-10 245.600L838 109.900" stroke="{FROST}" stroke-width="16" opacity=".45" filter="url(#glow)"/>
+<path d="M-10 245.600L838 109.900" stroke="{FROST}" stroke-width="16" class="glow" opacity=".45" filter="url(#glow)"/>
 <use class="ghost g1" href="#n" fill="{YELLOW}"/><use class="ghost g2" href="#n" fill="{FROST}"/>
 <g class="a"><g clip-path="url(#up)">{half}</g></g><g class="b"><g clip-path="url(#down)">{half}</g></g>
 <path class="blade" d="M-10 245.600L838 109.900" stroke="{FROST}" stroke-width="3" stroke-dasharray="900" fill="none"/>
@@ -129,23 +134,39 @@ def banner():
 {text("intro", INTRO, 34, 300, WHITE)}
 <rect y="338" width="828" height="86" fill="{YELLOW}"/><path d="M0 338H828V341H0Z" fill="{WHITE}" opacity=".7"/>
 {tiles}
-<g clip-path="url(#strip)"><g fill="{NAVY}">{"".join(f'<path d="M{x} 338H{x + 17}L{x - 2} 424H{x - 19}Z"/>' for x in range(560, 870, 34))}</g></g></g>""")
+<g clip-path="url(#strip)"><g class="belt" fill="{NAVY}">{"".join(f'<path d="M{x} 338H{x + 17}L{x - 2} 424H{x - 19}Z"/>' for x in range(560, 870, 34))}</g></g></g>""")
 
 
 def heading(words):
     w = round(width("heading", words)) + 44
-    return svg(w, 38, f'<path d="M8 0H{w}L{w - 8} 38H0Z" fill="{YELLOW}"/>{text("heading", words, 21, 26, NAVY)}')
+    bars = "".join(f'<path class="m" style="animation-delay:{i * .13:.2f}s" d="M{w + 14 + i * 14} 6h7l-6 26h-7Z"/>' for i in range(4))
+    end = w + 78
+    return svg(828, 38, f"""<style>.m{{animation:m 1.800s ease-in-out infinite}}.run{{animation:run 3.600s cubic-bezier(.5,0,.5,1) infinite}}
+@keyframes m{{0%,60%,100%{{opacity:.22}}25%{{opacity:1}}}}@keyframes run{{from{{transform:translateX(-160px)}}to{{transform:translateX({828 - end}px)}}}}{STILL}</style>
+<defs><linearGradient id="g"><stop stop-color="{FROST}" stop-opacity="0"/><stop offset=".85" stop-color="{FROST}"/><stop offset="1" stop-color="#fff"/></linearGradient><clipPath id="c"><path d="M{end} 0H828V38H{end}Z"/></clipPath></defs>
+<path d="M8 0H{w}L{w - 8} 38H0Z" fill="{YELLOW}"/>{text("heading", words, 21, 26, NAVY)}<g fill="{YELLOW}">{bars}</g>
+<path d="M{end} 18H828V20H{end}Z" fill="{LINE}"/><g clip-path="url(#c)"><rect class="run" x="{end}" y="17.500" width="160" height="3" fill="url(#g)"/></g>""")
+
+
+def project_logo(name):
+    path = Path("assets/logos") / name
+    if name == "srtstudio.png":  # the only one without its own tile
+        return f'<rect x="14" y="32" width="60" height="60" rx="13" fill="#0c0b0e"/>{picture(path, 21, 39, 46)}'
+    size = 60 / (1 - 2 * MARGIN.get(name, 0))
+    return picture(path, round(44 - size / 2, 2), round(62 - size / 2, 2), round(size, 2))
 
 
 def card(logo, name, line1, line2, language):
     return svg(408, 132, f"""<path d="M0 0H408V104L388 124H0Z" fill="{PANEL}"/><path d="M0 0H100L74 124H0Z" fill="#0f1528"/>
-{picture(Path("assets/logos") / logo, 14, 32, 60)}{language_logo(language, 366, 16, 26)}
+{project_logo(logo)}{language_logo(language, 366, 16, 26)}
 {text("title", name, 106, 50, WHITE)}{text("line", line1, 107, 79, MUTED)}{text("line", line2, 107, 99, MUTED)}""")
 
 
 def more():
-    w = round(width("more", MORE)) + 50
-    return svg(w, 40, f'<path d="M11 1H{w - 1}L{w - 11} 39H1Z" fill="{PANEL}" stroke="{YELLOW}" stroke-width="2"/>{text("more", MORE, 25, 25.5, WHITE)}')
+    w = round(width("more", MORE)) + 88
+    return svg(w, 40, f"""<style>.m{{animation:m 1.800s ease-in-out infinite}}@keyframes m{{0%,60%,100%{{opacity:.22}}25%{{opacity:1}}}}{STILL}</style>
+<path d="M11 1H{w - 1}L{w - 11} 39H1Z" fill="{PANEL}" stroke="{YELLOW}" stroke-width="2"/>{text("more", MORE, 25, 25.5, WHITE)}
+<g fill="none" stroke="{YELLOW}" stroke-width="3.500">{"".join(f'<path class="m" style="animation-delay:{i * .13:.2f}s" d="M{w - 52 + i * 11} 13l7 7-7 7"/>' for i in range(3))}</g>""")
 
 
 if __name__ == "__main__":

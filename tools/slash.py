@@ -12,7 +12,8 @@ from pathlib import Path
 
 CELL, BRICK, LEFT, TOP, HEIGHT = 15, 12, 18, 28, 212
 SWEEP, HOLD, FALL, GAP = .14, .3, .75, .8  # seconds: blade crossing, pause before the pieces drop, drop, next cut
-WAIT, RETURN = 1.2, 2.4  # seconds: full board before the first cut, refill at the end
+WAIT, RETURN = 1.8, 2.6  # seconds: full board before the first cut, refill at the end
+WAVE, RISE = .9, .5  # seconds: refill crossing the board, one square flying back up
 LEVELS = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"]
 EMPTY, SHADES = "#161f38", ("#27527a", "#3f86b5", "#66bbe6", "#b4e6ff")
 
@@ -104,7 +105,7 @@ def draw(days):
             css.append(f"@keyframes {name}{i}{{0%,{percent(start)}{{opacity:1;transform:none}}{percent(start + .05)}{{opacity:1;transform:{gap}}}"
                        f"{percent(start + HOLD)}{{opacity:1;transform:{gap};animation-timing-function:cubic-bezier(.5,0,.9,.6)}}"
                        f"{percent(start + HOLD + FALL)}{{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}"
-                       f"{percent(start + HOLD + FALL + .01)},{percent(end + .5)}{{opacity:0;transform:none}}{percent(end + .9)},100%{{opacity:1;transform:none}}}}"
+                       f"{percent(start + HOLD + FALL + .01)},{percent(total - .02)}{{opacity:0;transform:none}}100%{{opacity:1;transform:none}}}}"
                        f".{name}{i}{{animation-name:{name}{i}}}")
         first, last = hit[0][0] - 46, hit[-1][0] + 46
         length = last - first
@@ -122,12 +123,29 @@ def draw(days):
         blades.append(f'<g transform="translate({ox:.1f} {oy:.1f}) rotate({math.degrees(angle):.1f})"><g class="s s{i}">'
                       f'<path d="M0 0Q{length * .6:.0f} {-thick * 3.2:.1f} {length:.0f} 0Q{length * .6:.0f} {thick * 3.2:.1f} 0 0Z" fill="#8fd8ff" opacity=".35"/>'
                       f'<path d="M0 0Q{length * .65:.0f} {-thick:.1f} {length:.0f} 0Q{length * .65:.0f} {thick:.1f} 0 0Z" fill="#fff"/></g></g>')
+    # Refill: whole squares fly up and lock in as a light passes, then hand over to the halves.
+    # Their delays (.2 s to .2 + WAVE) carry them past the loop point, so nothing blinks there.
+    whole = []
+    weeks = max(week for week, _ in days) + 1
+    for (week, day), level in sorted(targets.items()):
+        x, y = LEFT + week * CELL, TOP + day * CELL
+        whole.append(f'<rect class="w" style="--c:{SHADES[level - 1]};--r:{rng.uniform(-200, 200):.0f}deg;--x:{rng.uniform(-30, 10):.0f}px;'
+                     f'animation-delay:{.2 + WAVE * week / weeks:.3f}s" x="{x}" y="{y}" width="{BRICK}" height="{BRICK}" fill="{SHADES[level - 1]}"/>')
+    css.append(f"@keyframes w{{0%{{opacity:1;transform:none;fill:var(--c)}}.010%,{percent(end)}{{opacity:0;fill:#fff;transform:translate(var(--x),{HEIGHT - TOP - 60}px) rotate(var(--r)) scale(.5);"
+               f"animation-timing-function:cubic-bezier(.15,.7,.2,1)}}{percent(end + RISE)}{{opacity:1;fill:#fff;transform:scale(1.25)}}"
+               f"{percent(end + RISE + .3)},100%{{opacity:1;transform:none;fill:var(--c)}}}}")
+    lit = end + .2 + RISE
+    css.append(f"@keyframes l{{0%,{percent(lit - .15)}{{transform:translateX(-60px);opacity:0}}{percent(lit)}{{transform:translateX({LEFT}px);opacity:1}}"
+               f"{percent(lit + WAVE)}{{transform:translateX({width - LEFT}px);opacity:1}}{percent(lit + WAVE + .12)},100%{{transform:translateX({width + 90}px);opacity:0}}}}")
     empty = "".join(f"M{LEFT + week * CELL} {TOP + day * CELL}h{BRICK}v{BRICK}h-{BRICK}Z" for week, day in days)
+    top, bottom = TOP - 14, TOP + 7 * CELL + 10
+    light = (f'<g class="l"><path d="M-80 {top}H12L-12 {bottom}H-104Z" fill="url(#t)"/><path d="M14 {top - 8}L-9 {bottom + 8}L-14 {bottom + 8}Z" fill="#fff"/></g>'
+             if targets else "")
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {HEIGHT}" width="{width}" height="{HEIGHT}"><style>
-.p,.s{{animation:{total:.2f}s linear infinite}}.p{{transform-box:fill-box;transform-origin:center}}.s{{transform:scale(0)}}{"".join(css)}
-@media(prefers-reduced-motion:reduce){{.p,.s{{animation:none}}}}</style>
-<clipPath id="c"><path id="plate" d="M0 0H{width}V{HEIGHT - 20}L{width - 20} {HEIGHT}H0Z"/></clipPath>
-<g clip-path="url(#c)"><use href="#plate" fill="#0d1222"/><path d="{empty}" fill="{EMPTY}"/>{"".join(pieces)}{"".join(blades)}</g></svg>
+.p,.s,.w,.l{{animation:{total:.2f}s linear infinite}}.w{{opacity:0;animation-name:w;transform-box:fill-box;transform-origin:center}}.l{{opacity:0;animation-name:l}}.p{{transform-box:fill-box;transform-origin:center}}.s{{transform:scale(0)}}{"".join(css)}
+@media(prefers-reduced-motion:reduce){{.p,.s,.w,.l{{animation:none}}}}</style>
+<linearGradient id="t"><stop stop-color="#8fd8ff" stop-opacity="0"/><stop offset="1" stop-color="#8fd8ff" stop-opacity=".4"/></linearGradient><clipPath id="c"><path id="plate" d="M0 0H{width}V{HEIGHT - 20}L{width - 20} {HEIGHT}H0Z"/></clipPath>
+<g clip-path="url(#c)"><use href="#plate" fill="#0d1222"/><path d="{empty}" fill="{EMPTY}"/>{"".join(pieces)}{"".join(whole)}{"".join(blades)}{light}</g></svg>
 """
 
 
