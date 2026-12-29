@@ -10,7 +10,7 @@ pull requests, add stars, or award achievements.
 Requires Python 3.10+ and network access to api.github.com. No dependencies.
 
 ```sh
-python3 tools/github_progress.py clankclankclankclank
+python3 tools/github_progress.py harumasa
 python3 tools/github_progress.py octocat --json
 ```
 

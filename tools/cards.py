@@ -30,7 +30,7 @@ def card(logo, name, line1, line2, language, theme):
 
 
 def name(theme):
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 828 60" width="828" height="60"><text x="-2" y="46" font-family="{FONT}" font-size="50" font-weight="700" letter-spacing="-1.5" fill="{THEMES[theme][2]}">clankclankclankclank</text></svg>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 828 60" width="828" height="60"><text x="-2" y="46" font-family="{FONT}" font-size="50" font-weight="700" letter-spacing="-1.5" fill="{THEMES[theme][2]}">harumasa</text></svg>
 """
 
 
