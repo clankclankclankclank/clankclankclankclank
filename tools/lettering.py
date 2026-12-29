@@ -11,7 +11,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from cards import CARDS, HEADINGS, INTRO, LANGUAGES, NAME
+from cards import CARDS, HEADINGS, INTRO, MORE, NAME
 
 glyph, display, body = sys.argv[1:]
 letters = {}
@@ -26,13 +26,11 @@ def add(kind, text, font, weight, width, size, tracking):
 add("name", NAME.upper(), display, 900, 94, 133, -4)
 add("six", "06", display, 900, 110, 420, -24)
 add("intro", INTRO, body, 600, 100, 19, 0)
-for text in LANGUAGES:
-    add("band", text, display, 900, 100, 19, -.3)
+add("more", MORE, display, 900, 100, 15, 0)
 for text in HEADINGS:
     add("heading", text, display, 900, 104, 19, -.2)
-for _, name, line1, line2, language in CARDS:
+for _, name, line1, line2, *_ in CARDS:
     add("title", name, display, 900, 102, 24, -.5)
     add("line", line1, body, 500, 100, 14, 0)
     add("line", line2, body, 500, 100, 14, 0)
-    add("tag", language, body, 700, 100, 12.5, 0)
 Path("tools/lettering.json").write_text(json.dumps(letters, indent=0))
