@@ -25,7 +25,8 @@ def add(kind, text, font, weight, width, size, tracking):
 
 add("name", NAME.upper(), display, 800, 100, 100, 0)
 add("six", "06", display, 800, 100, 300, -7)
-add("intro", INTRO, body, 500, 100, 19, 0)
+for line in INTRO:
+    add("intro", line, body, 500, 100, 19, 0)
 add("more", MORE, display, 800, 100, 21, .3)
 for text in HEADINGS:
     add("heading", text, display, 800, 100, 27, .3)

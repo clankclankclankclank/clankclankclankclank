@@ -6,13 +6,11 @@ Language logos: Devicon (MIT), github.com/devicons/devicon.
 """
 import base64
 import json
-import math
-import random
 from pathlib import Path
 
 NAVY, PANEL, LINE, WHITE, MUTED, FROST, YELLOW = "#0d1222", "#161d33", "#2a3a5c", "#eef1f6", "#a3adc6", "#8fd8ff", "#ffd02b"
 NAME = "harumasa"
-INTRO = "Mostly Mac apps, video tools and web components. I also run several websites."
+INTRO = ("Mostly Mac apps, video tools and web components.", "I also run several websites.")
 MORE = "All repositories"
 LANGUAGES = ["Swift", "Rust", "Python", "TypeScript", "JavaScript"]
 HEADINGS = ["Projects", "Activity"]
@@ -59,125 +57,53 @@ def lens(length, thick, fill, extra=""):
     return f'<path d="M0 0Q{length * .62:.0f} {-thick} {length} 0Q{length * .62:.0f} {thick} 0 0Z" fill="{fill}" {extra}/>'
 
 
-def spark_field(rng, count, along, angle, colours):
-    """Tapered streaks thrown off a cut; `along` maps 0..1 to a point on it."""
-    out = ""
-    for _ in range(count):
-        at = rng.random()
-        x, y = along(at)
-        turn = angle + rng.choice((-1, 1)) * rng.uniform(12, 75)
-        size, far = rng.uniform(9, 24), rng.uniform(40, 130)
-        out += (f'<g transform="translate({x:.0f} {y:.0f}) rotate({turn:.0f})"><path class="spark" style="--d:{far:.0f}px;animation-delay:{at * .07:.3f}s" '
-                f'd="M0 0L{size * .8:.1f} {-size * .09:.1f}L{size:.1f} 0L{size * .8:.1f} {size * .09:.1f}Z" fill="{rng.choice(colours)}"/></g>')
-    return out
-
-
-def halftone(x0, y0, x1, y1, step, size):
-    """Dots on a diagonal grid; `size(x, y)` gives 0..1. Drawn as round line caps, a few bytes each."""
-    rows = {}
-    for j in range(int((y1 - y0) / step * 2) + 1):
-        for i in range(int((x1 - x0) / step) + 1):
-            x, y = x0 + (i + j % 2 / 2) * step, y0 + j * step / 2
-            across = round(max(0, min(1, size(x, y))) * step * .98 * 2) / 2
-            if across >= 1:
-                rows.setdefault(across, []).append(f"M{x:g} {y:g}h0")
-    return "".join(f'<path stroke-width="{across}" d="{"".join(marks)}"/>' for across, marks in sorted(rows.items()))
-
-
-def arc(rng, x1, y1, x2, y2, swing, thick):
-    """A tapered lightning bolt with one branch, as a filled shape."""
-    def jagged(ax, ay, bx, by, swing, depth):
-        if not depth:
-            return [(bx, by)]
-        length = math.hypot(bx - ax, by - ay)
-        push = rng.uniform(-swing, swing)
-        mx, my = (ax + bx) / 2 - (by - ay) / length * push, (ay + by) / 2 + (bx - ax) / length * push
-        return jagged(ax, ay, mx, my, swing * .55, depth - 1) + jagged(mx, my, bx, by, swing * .55, depth - 1)
-
-    def ribbon(points, thick, tail):
-        above, below = [], []
-        for i, (x, y) in enumerate(points):
-            t = i / (len(points) - 1)
-            half = thick * (math.sin(math.pi * t) if tail else 1 - t) / 2
-            above.append(f"{x:.1f} {y - half:.1f}")
-            below.append(f"{x:.1f} {y + half:.1f}")
-        return "M" + "L".join(above + below[::-1]) + "Z"
-
-    main = [(x1, y1)] + jagged(x1, y1, x2, y2, swing, 5)
-    bx, by = main[rng.randint(9, 20)]
-    side = rng.choice((-1, 1))
-    branch = [(bx, by)] + jagged(bx, by, bx + rng.uniform(30, 70), by + side * rng.uniform(22, 44), swing * .4, 3)
-    return ribbon(main, thick, True) + ribbon(branch, thick * .7, False)
-
-
 def bars(x, y, count, fill):
     return f'<g fill="{fill}">' + "".join(
         f'<path class="m" style="animation-delay:{i * .13:.2f}s" d="M{x + i * 14} {y}h7l-6 26h-7Z"/>' for i in range(count)) + "</g>"
 
 
 def banner():
-    # One picture, cut twice: the first stroke lets the lower part slide aside over a line of light,
-    # the return stroke shuts it again, so the last frame is the first one.
-    height, left, base, fall = 208, 34, 104, .1
-    wide = width("name", NAME.upper())
-    lean = math.degrees(math.atan(fall))
-
-    def edge(x):
-        return base - 35 + fall * (x - left - wide / 2)
-
-    rng = random.Random(11)
-    screen = halftone(570, 0, 840, 212, 8, lambda x, y: .16 + .95 * ((x - 570) / 270 * .55 + (1 - y / 212) * .45) ** 1.5)
+    # The name stands still; everything that moves is on the right, in and behind the "06".
+    height, left, step, bands = 208, 34, 8, 24
+    base, wave = {}, {}
+    for j in range(54):
+        for i in range(33):
+            x, y = 572 + (i + j % 2 / 2) * step, j * step / 2
+            dot = f"M{x:g} {y:g}h0"
+            grow = .16 + .95 * ((x - 572) / 270 * .55 + (1 - y / 212) * .45) ** 1.5
+            base.setdefault(round(min(1, grow) * step * 2) / 2, []).append(dot)
+            wave.setdefault(round((x * .9 - y * .45) / 200 * bands) % bands, []).append(dot)
+    screen = "".join(f'<path stroke-width="{across}" d="{"".join(dots)}"/>' for across, dots in sorted(base.items()))
+    light = "".join(f'<path class="w" style="animation-delay:{(band / bands - 1) * 2:.3f}s" d="{"".join(dots)}"/>' for band, dots in sorted(wave.items()))
+    stripes = "".join(f"M{x} 0h16l-48 {height}h-16Z" for x in range(560, 920, 40))
+    # A bad TV signal, once per loop: strips of the number jump sideways. (top, height, jump, second)
+    torn = ((30, 20, -16, 2.6), (104, 26, 14, 2.6), (62, 14, 22, 2.7), (104, 26, -9, 2.7), (150, 18, -20, 2.7), (30, 20, 10, 2.8), (128, 12, 16, 2.8))
+    clips = "".join(f'<clipPath id="t{i}"><path d="M560 {y}H828V{y + h}H560Z"/></clipPath>' for i, (y, h, _, _) in enumerate(torn))
+    glitch = "".join(f'<g class="g" style="animation-delay:{second - 4:.1f}s" clip-path="url(#t{i})"><path d="M560 0H828V{height}H560Z" fill="#122142"/>'
+                     f'<g transform="translate({jump})"><use href="#six" fill="{FROST}" opacity=".35" x="{-jump / 3:.1f}"/><g clip-path="url(#in)" stroke="{FROST}"><use href="#screen"/></g></g></g>'
+                     for i, (_, _, jump, second) in enumerate(torn))
     tiles = ""
     for i, language in enumerate(LANGUAGES):
         x = left - 2 + i * 54
         tiles += f'<path d="M{x + 7} 155H{x + 52}L{x + 45} 190H{x}Z" fill="#1c2a4d"/>{language_logo(language, x + 14, 160.5, 24)}'
-    arcs = "".join(f'<path class="arc z{i}" d="{arc(rng, x1, edge(x1), x2, edge(x2), 30, 6)}"/>' for i, (x1, x2) in enumerate(((20, 400), (260, 800), (100, 560))))
-
-    scene = (f'<rect x="-100" width="1040" height="{height + 20}" fill="url(#sky)"/><g clip-path="url(#six)" stroke="#3c7fb0"><use href="#screen"/></g>'
-             f'<use href="#n" fill="#fff"/>{text("intro", INTRO, left, 137, WHITE)}{bars(746, 164, 4, YELLOW)}')
-
-    def stroke(name):
-        return f'<g class="{name}">{lens(920, 26, FROST, 'opacity=".5"')}{lens(920, 11, "#fff")}</g>'
-
-    def sparks(count, name):
-        return f'<g class="{name}">{spark_field(rng, count, lambda t: (t * 780 + 20, edge(t * 780 + 20)), lean, (WHITE, FROST))}</g>'
-
-    cut = f'transform="translate(-40 {edge(-40):.1f}) rotate({lean:.2f})"'
-    back = f'transform="translate(875 {edge(875):.1f}) rotate({lean + 180:.2f})"'
     return svg(828, height, f"""<style>
-.light,.piece,.go,.come,.bloom,.arc,.spark{{animation:4s linear infinite}}
-.light{{animation-name:light}}.piece{{animation-name:piece;transform:translate(-13px,5px)}}
-.go,.come{{transform:scale(0)}}.go{{animation-name:go}}.come{{animation-name:come}}.bloom{{animation-name:bloom;opacity:.2}}
-.spark{{opacity:0;animation-name:spark}}.two .spark{{animation-name:spark2}}
-.arc{{opacity:0;animation-timing-function:steps(1)}}.z0{{animation-name:z0}}.z1{{animation-name:z1}}.z2{{animation-name:z2}}
-.m{{animation:m 1s ease-in-out infinite}}
-@keyframes go{{0%,8%{{transform:scale(0,1)}}11%{{transform:scale(1)}}17%,100%{{transform:scale(1,0)}}}}
-@keyframes come{{0%,62%{{transform:scale(0,1)}}65%{{transform:scale(1)}}71%,100%{{transform:scale(1,0)}}}}
-@keyframes light{{0%,8%{{transform:scaleX(0)}}11%,62%{{transform:none}}65%,100%{{transform:scaleX(0)}}}}
-@keyframes piece{{0%,9.500%{{transform:none;animation-timing-function:cubic-bezier(.05,.9,.2,1)}}18%{{transform:translate(-12px,4.500px)}}61%{{transform:translate(-16px,6px);animation-timing-function:cubic-bezier(.6,0,.9,.5)}}65%,100%{{transform:none}}}}
-@keyframes bloom{{0%,8%{{opacity:0}}11%{{opacity:.9}}22%,60%{{opacity:.2}}65%{{opacity:.9}}74%,100%{{opacity:0}}}}
-@keyframes spark{{0%,9.500%{{opacity:0;transform:none}}9.600%{{opacity:1;transform:none;animation-timing-function:cubic-bezier(.1,.8,.3,1)}}22%{{opacity:1}}25%,100%{{opacity:0;transform:translateX(var(--d)) scaleX(.2)}}}}
-@keyframes spark2{{0%,63.500%{{opacity:0;transform:none}}63.600%{{opacity:1;transform:none;animation-timing-function:cubic-bezier(.1,.8,.3,1)}}75%{{opacity:1}}78%,100%{{opacity:0;transform:translateX(var(--d)) scaleX(.2)}}}}
-@keyframes z0{{0%{{opacity:0}}11%{{opacity:1}}13%{{opacity:0}}17%{{opacity:1}}18.500%{{opacity:0}}48%{{opacity:1}}49.500%{{opacity:0}}}}
-@keyframes z1{{0%{{opacity:0}}13%{{opacity:1}}15%{{opacity:0}}34%{{opacity:1}}35.500%{{opacity:0}}65%{{opacity:1}}67%{{opacity:0}}}}
-@keyframes z2{{0%{{opacity:0}}15%{{opacity:1}}17%{{opacity:0}}35.500%{{opacity:1}}37%{{opacity:0}}67%{{opacity:1}}69%{{opacity:0}}}}
+.s{{animation:s 1.600s linear infinite}}.w{{stroke-width:0;animation:w 2s ease-in-out infinite}}.g{{opacity:0;animation:g 4s steps(1) infinite}}.m{{animation:m 1s ease-in-out infinite}}
+@keyframes s{{to{{transform:translateX(-40px)}}}}
+@keyframes w{{0%,56%,100%{{stroke-width:0}}28%{{stroke-width:6.500px}}}}
+@keyframes g{{0%{{opacity:1}}2.400%,100%{{opacity:0}}}}
 @keyframes m{{0%,60%,100%{{opacity:.22}}25%{{opacity:1}}}}
 {STILL}
 </style><defs>
-<path id="n" transform="translate({left} {base})" d="{LETTERS["name:" + NAME.upper()][1]}"/>
 <g id="screen" fill="none" stroke-linecap="round">{screen}</g>
-<clipPath id="six"><path transform="translate({834 - width("six", "06"):.1f} 209)" d="{LETTERS["six:06"][1]}"/></clipPath>
-<linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="800" y2="190"><stop stop-color="#0b1020"/><stop offset=".5" stop-color="#101830"/><stop offset="1" stop-color="#15284d"/></linearGradient>
-<linearGradient id="hot" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".3" stop-color="#d9f3ff"/><stop offset="1" stop-color="{FROST}"/></linearGradient>
-<linearGradient id="soft" x2="0" y2="1"><stop stop-color="{FROST}" stop-opacity="0"/><stop offset=".5" stop-color="{FROST}" stop-opacity=".6"/><stop offset="1" stop-color="{FROST}" stop-opacity="0"/></linearGradient>
+<path id="six" transform="translate({834 - width("six", "06"):.1f} 209)" d="{LETTERS["six:06"][1]}"/><clipPath id="in"><use href="#six"/></clipPath>{clips}
+<linearGradient id="sky" x2="1" y2=".6"><stop stop-color="#0b1020"/><stop offset=".5" stop-color="#101830"/><stop offset="1" stop-color="#15284d"/></linearGradient>
 <clipPath id="plate"><path d="M0 0H828V{height - 20}L808 {height}H0Z"/></clipPath>
-<clipPath id="below"><path d="M-100 {edge(-100):.1f}L940 {edge(940):.1f}V{height + 20}H-100Z"/></clipPath></defs>
-<g clip-path="url(#plate)">{scene}
-<g {cut}><rect class="bloom" y="-26" width="920" height="46" fill="url(#soft)"/><rect class="light" y="-.5" width="920" height="13" fill="url(#hot)"/></g>
-<g class="piece"><g clip-path="url(#below)">{scene}</g></g>
-<g fill="#fff" stroke="{FROST}" stroke-width=".5">{arcs}</g>
-<g {cut}>{stroke("go")}</g><g {back}>{stroke("come")}</g>
-{sparks(20, "one")}{sparks(14, "two")}{tiles}</g>""")
+<clipPath id="side"><path d="M592 0H828V{height}H544Z"/></clipPath></defs>
+<g clip-path="url(#plate)"><path d="M0 0H828V{height}H0Z" fill="url(#sky)"/>
+<g clip-path="url(#side)"><path class="s" d="{stripes}" fill="#1b2f57"/></g>
+<g clip-path="url(#in)" fill="none" stroke-linecap="round"><g stroke="#3c7fb0"><use href="#screen"/></g><g stroke="{FROST}">{light}</g></g>
+<g clip-path="url(#side)">{glitch}</g>{text("name", NAME.upper(), left, 88, "#fff")}{"".join(text("intro", line, left, 117 + i * 23, WHITE) for i, line in enumerate(INTRO))}
+{bars(746, 164, 4, YELLOW)}{tiles}</g>""")
 
 
 def heading(words):
