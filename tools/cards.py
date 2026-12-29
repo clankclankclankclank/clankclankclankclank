@@ -14,17 +14,17 @@ INTRO = ("Mostly Mac apps, video tools and web components.", "I also run several
 MORE = "All repositories"
 LANGUAGES = ["Swift", "Rust", "Python", "TypeScript", "JavaScript"]
 HEADINGS = ["Projects", "Activity"]
-# Two to a row, similar projects next to each other: web components, Mac apps, then video.
+# Two to a row, the best first.
 CARDS = [
+    ("fairy.png", "Fairy", ("Talk and she types it, or", "opens your apps. Voice", "dictation, fully offline."), "Rust"),
     ("react-juice.svg", "React Juice", ("Animated React components that", "take on your theme. Copy the", "code or install it."), "TypeScript"),
     ("persona-ui.svg", "Persona UI", ("86 loud, angular React", "components you copy into", "your own project."), "TypeScript"),
     ("supernotch.svg", "SuperNotch", ("Music, AI limits and your", "GitHub graph, tucked into", "the Mac notch."), "Swift"),
     ("stickymirror.png", "StickyMirror", ("Keeps iPhone Mirroring on top", "of your other Mac windows", "while you work."), "Swift"),
-    ("gazefar.png", "GazeFar", ("A 20-second eye break every", "20 minutes, in about 1,000", "lines of Swift."), "Swift"),
     ("framegrep.svg", "framegrep", ("Search your own footage by", "what you see and what is said,", "fully offline."), "Python"),
 ]
 # Empty margin around the artwork inside each file, as a share of its width, so every logo shows at 60 px.
-MARGIN = {"stickymirror.png": 12 / 128, "persona-ui.svg": .03}
+MARGIN = {"fairy.png": 12 / 128, "stickymirror.png": 12 / 128, "persona-ui.svg": .03}
 # framegrep has no window to show, so its picture is its own command line.
 TERMINAL = [("$ framegrep search", "#a79cff"), ('"whiteboard diagram"', WHITE), ("[V-] standup @ 12:41", YELLOW), ("[VS] standup @ 31:07", YELLOW)]
 STILL = "@media(prefers-reduced-motion:reduce){*{animation:none!important}}"
