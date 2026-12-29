@@ -23,9 +23,9 @@ def add(kind, text, font, weight, width, size, tracking):
     letters[f"{kind}:{text}"] = [float(advance), path]
 
 
-add("name", NAME.upper(), display, 800, 100, 197, -1)
-add("six", "06", display, 800, 100, 470, -10)
-add("intro", INTRO, body, 500, 100, 21, 0)
+add("name", NAME.upper(), display, 800, 100, 137, -.5)
+add("six", "06", display, 800, 100, 350, -8)
+add("intro", INTRO, body, 500, 100, 19.5, 0)
 add("more", MORE, display, 800, 100, 21, .3)
 for text in HEADINGS:
     add("heading", text, display, 800, 100, 27, .3)
