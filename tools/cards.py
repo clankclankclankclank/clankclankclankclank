@@ -76,7 +76,7 @@ def banner():
         x = rng.uniform(40, 800)
         side = rng.choice((-1, 1))
         dx, dy, size = rng.uniform(30, 130) * side, -side * rng.uniform(-14, 60), rng.uniform(5, 13)
-        sparks += (f'<path class="spark" style="--x:{dx:.0f}px;--y:{dy:.0f}px;animation-delay:{x / 828 * .22:.2f}s" '
+        sparks += (f'<path class="spark" style="--x:{dx:.0f}px;--y:{dy:.0f}px;animation-delay:{x / 828 * .12:.2f}s" '
                    f'd="M{x:.0f} {edge(x) - size:.1f}l{size * .5:.1f} {size:.1f}l{-size * .5:.1f} {size:.1f}l{-size * .5:.1f} {-size:.1f}Z" '
                    f'fill="{rng.choice((FROST, WHITE, YELLOW))}"/>')
     bolts = "".join(f'<path class="bolt z{i}" d="{bolt(rng, -10, 246, 838, 110, 24, 13)}"/>' for i in range(3))
@@ -86,15 +86,15 @@ def banner():
         tiles += (f'<g><path d="M{x + 13} 352H{x + 104}L{x + 91} 410H{x}Z" fill="{NAVY}"/>'
                   f'{language_logo(language, x + 32, 363, 40)}</g>')
     half = (f'<use href="#n" x="7" y="7" fill="#24507a"/><use href="#n" fill="url(#steel)"/>'
-            '<g clip-path="url(#letters)" mask="url(#low)"><rect y="120" width="828" height="110" fill="url(#hatch)"/></g>')
+            '<g clip-path="url(#letters)" mask="url(#low)"><rect y="88" width="828" height="156" fill="url(#hatch)"/></g>')
     return svg(828, 424, f"""<style>
-.glow{{animation:glow 9s linear infinite}}.belt{{animation:belt 1.500s linear infinite}}@keyframes belt{{to{{transform:translateX(34px)}}}}
-.a,.b,.blade,.cut,.spark,.ghost{{animation:9s linear infinite}}
+.glow{{animation:glow 5s linear infinite}}.belt{{animation:belt 1.250s linear infinite}}@keyframes belt{{to{{transform:translateX(34px)}}}}
+.a,.b,.blade,.cut,.spark,.ghost{{animation:5s linear infinite}}
 .a{{animation-name:a;transform:translate(-13px,2.1px)}}.b{{animation-name:b;transform:translate(13px,-2.1px)}}
 .blade{{animation-name:blade}}.cut{{opacity:0;stroke-dasharray:900}}.c1{{animation-name:c1}}.c2{{animation-name:c2}}.c3{{animation-name:c3}}
 .spark{{opacity:0;transform-box:fill-box;transform-origin:center;animation-name:spark;animation-timing-function:cubic-bezier(.1,.7,.3,1)}}
 .ghost{{opacity:0}}.g1{{animation-name:g1}}.g2{{animation-name:g2}}
-.bolt{{fill:none;stroke:{WHITE};stroke-width:1.600;stroke-linejoin:bevel;opacity:0;animation:9s steps(1) infinite}}.z0{{animation-name:z0}}.z1{{animation-name:z1}}.z2{{animation-name:z2}}
+.bolt{{fill:none;stroke:{WHITE};stroke-width:1.600;stroke-linejoin:bevel;opacity:0;animation:5s steps(1) infinite}}.z0{{animation-name:z0}}.z1{{animation-name:z1}}.z2{{animation-name:z2}}
 @keyframes a{{0%,8%{{transform:none;animation-timing-function:cubic-bezier(.1,.9,.2,1)}}11%{{transform:translate(-19px,3px)}}14%,87%{{transform:translate(-13px,2.1px);animation-timing-function:cubic-bezier(.65,0,.35,1)}}95%,100%{{transform:none}}}}
 @keyframes b{{0%,8%{{transform:none;animation-timing-function:cubic-bezier(.1,.9,.2,1)}}11%{{transform:translate(19px,-3px)}}14%,87%{{transform:translate(13px,-2.1px);animation-timing-function:cubic-bezier(.65,0,.35,1)}}95%,100%{{transform:none}}}}
 @keyframes blade{{0%,7%{{stroke-dashoffset:900;stroke-width:13}}8.200%{{stroke-dashoffset:0;stroke-width:13}}12%,86%{{stroke-dashoffset:0;stroke-width:3;animation-timing-function:cubic-bezier(.65,0,.35,1)}}94%,100%{{stroke-dashoffset:-900;stroke-width:3}}}}
@@ -110,12 +110,12 @@ def banner():
 @keyframes z2{{0%{{opacity:0}}9.200%{{opacity:1}}9.800%{{opacity:0}}}}
 {STILL}
 </style><defs>
-<path id="n" transform="translate(36 222)" d="{LETTERS["name:" + NAME.upper()][1]}"/>
+<path id="n" transform="translate({(828 - width("name", NAME.upper())) / 2 - 2:.1f} 235)" d="{LETTERS["name:" + NAME.upper()][1]}"/>
 <clipPath id="letters"><use href="#n"/></clipPath>
 {dots("dots", FROST)}
 <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="1.300" height="5" fill="#2b6b99" opacity=".55"/></pattern>
-<linearGradient id="hatchfade" x2="0" y2="1"><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="low"><rect y="120" width="828" height="110" fill="url(#hatchfade)"/></mask>
-<linearGradient id="steel" gradientUnits="userSpaceOnUse" x1="0" y1="130" x2="0" y2="225"><stop offset=".3" stop-color="#fff"/><stop offset="1" stop-color="#b7cdea"/></linearGradient>
+<linearGradient id="hatchfade" x2="0" y2="1"><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="low"><rect y="88" width="828" height="156" fill="url(#hatchfade)"/></mask>
+<linearGradient id="steel" gradientUnits="userSpaceOnUse" x1="0" y1="92" x2="0" y2="240"><stop offset=".3" stop-color="#fff"/><stop offset="1" stop-color="#b7cdea"/></linearGradient>
 <linearGradient id="sky" x2="1" y2="1"><stop stop-color="#0a0e1b"/><stop offset=".55" stop-color="#121a33"/><stop offset="1" stop-color="#17305a"/></linearGradient>
 <linearGradient id="fade" x1=".8" y1="0" x2=".25" y2="1"><stop offset=".15" stop-color="#fff"/><stop offset=".95" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <mask id="six"><rect width="828" height="424" fill="url(#fade)"/></mask>
@@ -124,14 +124,14 @@ def banner():
 <clipPath id="strip"><path d="M594 338H828V424H575Z"/></clipPath>
 <clipPath id="up"><path d="M-60 -60H900V101L-60 254.600Z"/></clipPath><clipPath id="down"><path d="M-60 253.600L900 100V424H-60Z"/></clipPath></defs>
 <g clip-path="url(#plate)"><rect width="828" height="424" fill="url(#sky)"/>
-<g mask="url(#six)" opacity=".38">{text("six", "06", 262, 318, "url(#dots)")}</g>
+<g mask="url(#six)" opacity=".38">{text("six", "06", 806 - width("six", "06"), 326, "url(#dots)")}</g>
 <path d="M-10 245.600L838 109.900" stroke="{FROST}" stroke-width="16" class="glow" opacity=".45" filter="url(#glow)"/>
 <use class="ghost g1" href="#n" fill="{YELLOW}"/><use class="ghost g2" href="#n" fill="{FROST}"/>
 <g class="a"><g clip-path="url(#up)">{half}</g></g><g class="b"><g clip-path="url(#down)">{half}</g></g>
 <path class="blade" d="M-10 245.600L838 109.900" stroke="{FROST}" stroke-width="3" stroke-dasharray="900" fill="none"/>
 <g stroke="{WHITE}" stroke-width="3"><path class="cut c1" d="M60 70L790 290"/><path class="cut c2" d="M180 320L620 40"/><path class="cut c3" d="M20 150L810 205"/></g>
 {bolts}{sparks}
-{text("intro", INTRO, 34, 300, WHITE)}
+{text("intro", INTRO, 34, 303, WHITE)}
 <rect y="338" width="828" height="86" fill="{YELLOW}"/><path d="M0 338H828V341H0Z" fill="{WHITE}" opacity=".7"/>
 {tiles}
 <g clip-path="url(#strip)"><g class="belt" fill="{NAVY}">{"".join(f'<path d="M{x} 338H{x + 17}L{x - 2} 424H{x - 19}Z"/>' for x in range(560, 870, 34))}</g></g></g>""")
@@ -144,7 +144,7 @@ def heading(words):
     return svg(828, 38, f"""<style>.m{{animation:m 1.800s ease-in-out infinite}}.run{{animation:run 3.600s cubic-bezier(.5,0,.5,1) infinite}}
 @keyframes m{{0%,60%,100%{{opacity:.22}}25%{{opacity:1}}}}@keyframes run{{from{{transform:translateX(-160px)}}to{{transform:translateX({828 - end}px)}}}}{STILL}</style>
 <defs><linearGradient id="g"><stop stop-color="{FROST}" stop-opacity="0"/><stop offset=".85" stop-color="{FROST}"/><stop offset="1" stop-color="#fff"/></linearGradient><clipPath id="c"><path d="M{end} 0H828V38H{end}Z"/></clipPath></defs>
-<path d="M8 0H{w}L{w - 8} 38H0Z" fill="{YELLOW}"/>{text("heading", words, 21, 26, NAVY)}<g fill="{YELLOW}">{bars}</g>
+<path d="M8 0H{w}L{w - 8} 38H0Z" fill="{YELLOW}"/>{text("heading", words, 21, 28.5, NAVY)}<g fill="{YELLOW}">{bars}</g>
 <path d="M{end} 18H828V20H{end}Z" fill="{LINE}"/><g clip-path="url(#c)"><rect class="run" x="{end}" y="17.500" width="160" height="3" fill="url(#g)"/></g>""")
 
 
@@ -159,13 +159,13 @@ def project_logo(name):
 def card(logo, name, line1, line2, language):
     return svg(408, 132, f"""<path d="M0 0H408V104L388 124H0Z" fill="{PANEL}"/><path d="M0 0H100L74 124H0Z" fill="#0f1528"/>
 {project_logo(logo)}{language_logo(language, 366, 16, 26)}
-{text("title", name, 106, 50, WHITE)}{text("line", line1, 107, 79, MUTED)}{text("line", line2, 107, 99, MUTED)}""")
+{text("title", name, 106, 52, WHITE)}{text("line", line1, 107, 79, MUTED)}{text("line", line2, 107, 99, MUTED)}""")
 
 
 def more():
     w = round(width("more", MORE)) + 88
     return svg(w, 40, f"""<style>.m{{animation:m 1.800s ease-in-out infinite}}@keyframes m{{0%,60%,100%{{opacity:.22}}25%{{opacity:1}}}}{STILL}</style>
-<path d="M11 1H{w - 1}L{w - 11} 39H1Z" fill="{PANEL}" stroke="{YELLOW}" stroke-width="2"/>{text("more", MORE, 25, 25.5, WHITE)}
+<path d="M11 1H{w - 1}L{w - 11} 39H1Z" fill="{PANEL}" stroke="{YELLOW}" stroke-width="2"/>{text("more", MORE, 25, 27, WHITE)}
 <g fill="none" stroke="{YELLOW}" stroke-width="3.500">{"".join(f'<path class="m" style="animation-delay:{i * .13:.2f}s" d="M{w - 52 + i * 11} 13l7 7-7 7"/>' for i in range(3))}</g>""")
 
 

@@ -11,9 +11,9 @@ import urllib.request
 from pathlib import Path
 
 CELL, BRICK, LEFT, TOP, HEIGHT = 15, 12, 18, 28, 212
-SWEEP, HOLD, FALL, GAP = .14, .3, .75, .8  # seconds: blade crossing, pause before the pieces drop, drop, next cut
-WAIT, RETURN = 1.8, 2.6  # seconds: full board before the first cut, refill at the end
-WAVE, RISE = .9, .5  # seconds: refill crossing the board, one square flying back up
+SWEEP, HOLD, FALL, GAP = .12, .2, .6, .45  # seconds: blade crossing, pause before the pieces drop, drop, next cut
+WAIT, RETURN = 1.3, 1.9  # seconds: full board before the first cut, refill at the end
+WAVE, RISE = .7, .4  # seconds: refill crossing the board, one square flying back up
 LEVELS = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"]
 EMPTY, SHADES = "#161f38", ("#27527a", "#3f86b5", "#66bbe6", "#b4e6ff")
 

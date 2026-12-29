@@ -3,8 +3,8 @@
 GitHub shows SVGs without web fonts, so the letters have to be shapes. Only needed when
 the wording changes, and only on a Mac:
   swiftc -O tools/glyph.swift -o /tmp/glyph
-  python3 tools/lettering.py /tmp/glyph anybody-latin-wdth-italic.woff2 hanken-grotesk-latin-wght-normal.woff2
-Fonts: Anybody and Hanken Grotesk, both SIL Open Font License.
+  python3 tools/lettering.py /tmp/glyph barlow-condensed-latin-800-italic.woff2 barlow-latin-500-normal.woff2
+Fonts: Barlow Condensed and Barlow, both SIL Open Font License.
 """
 import json
 import subprocess
@@ -23,14 +23,14 @@ def add(kind, text, font, weight, width, size, tracking):
     letters[f"{kind}:{text}"] = [float(advance), path]
 
 
-add("name", NAME.upper(), display, 900, 94, 133, -4)
-add("six", "06", display, 900, 110, 420, -24)
-add("intro", INTRO, body, 600, 100, 19, 0)
-add("more", MORE, display, 900, 100, 15, 0)
+add("name", NAME.upper(), display, 800, 100, 197, -1)
+add("six", "06", display, 800, 100, 470, -10)
+add("intro", INTRO, body, 500, 100, 21, 0)
+add("more", MORE, display, 800, 100, 21, .3)
 for text in HEADINGS:
-    add("heading", text, display, 900, 104, 19, -.2)
+    add("heading", text, display, 800, 100, 27, .3)
 for _, name, line1, line2, *_ in CARDS:
-    add("title", name, display, 900, 102, 24, -.5)
-    add("line", line1, body, 500, 100, 14, 0)
-    add("line", line2, body, 500, 100, 14, 0)
+    add("title", name, display, 800, 100, 32, .3)
+    add("line", line1, body, 500, 100, 15, 0)
+    add("line", line2, body, 500, 100, 15, 0)
 Path("tools/lettering.json").write_text(json.dumps(letters, indent=0))
