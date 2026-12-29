@@ -103,7 +103,7 @@ def banner():
 {STILL}
 </style><defs>
 <path id="n" transform="translate({left} {base})" d="{LETTERS["name:" + NAME.upper()][1]}"/>{dots("dots", FROST)}
-<linearGradient id="ice" gradientUnits="userSpaceOnUse" x1="0" y1="{base - 70}" x2="0" y2="{base}"><stop stop-color="{WHITE}"/><stop offset="1" stop-color="{FROST}"/></linearGradient>
+<linearGradient id="ice" gradientUnits="userSpaceOnUse" x1="0" y1="-75" x2="0" y2="0"><stop stop-color="#e3f4ff"/><stop offset="1" stop-color="#6cc6f5"/></linearGradient>
 <linearGradient id="sky" x2="1" y2="1"><stop stop-color="#0a0e1b"/><stop offset=".55" stop-color="#121a33"/><stop offset="1" stop-color="#17305a"/></linearGradient>
 <linearGradient id="fade" x1=".8" y1="0" x2=".25" y2="1"><stop offset=".15" stop-color="#fff"/><stop offset=".95" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="six"><rect width="828" height="{height}" fill="url(#fade)"/></mask>
 <linearGradient id="soft" x2="0" y2="1"><stop stop-color="{FROST}" stop-opacity="0"/><stop offset=".5" stop-color="{FROST}" stop-opacity=".55"/><stop offset="1" stop-color="{FROST}" stop-opacity="0"/></linearGradient>
@@ -111,7 +111,7 @@ def banner():
 <clipPath id="up"><path d="M-60 -60H900V{edge(900) + .6:.1f}L-60 {edge(-60) + .6:.1f}Z"/></clipPath><clipPath id="down"><path d="M-60 {edge(-60):.1f}L900 {edge(900):.1f}V{height}H-60Z"/></clipPath></defs>
 <g clip-path="url(#plate)"><rect width="828" height="{height}" fill="url(#sky)"/>
 <g mask="url(#six)" opacity=".4">{text("six", "06", 800 - width("six", "06"), 236, "url(#dots)")}</g>
-<path class="bloom" d="M-10 {edge(-10) - 26:.1f}L838 {edge(838) - 26:.1f}V{edge(838) + 26:.1f}L-10 {edge(-10) + 26:.1f}Z" fill="url(#soft)"/>
+<g transform="translate(-30 {edge(-30):.1f}) rotate({math.degrees(math.atan(-rise)):.2f})"><rect class="bloom" y="-24" width="910" height="48" fill="url(#soft)"/></g>
 <g class="a"><g clip-path="url(#up)"><use href="#n" fill="#fff"/></g></g><g class="b"><g clip-path="url(#down)"><use href="#n" fill="url(#ice)"/></g></g>
 <g transform="translate(-30 {edge(-30):.1f}) rotate({math.degrees(math.atan(-rise)):.2f})"><g class="slash">{lens(910, 26, FROST, 'opacity=".45"')}{lens(910, 10, "#fff")}</g></g>
 {spark_field(rng, 18, lambda t: (t * 700 + 40, edge(t * 700 + 40)), -9)}
