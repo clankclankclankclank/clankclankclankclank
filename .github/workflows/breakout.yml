@@ -1,4 +1,4 @@
-name: Draw contribution archery
+name: Draw contribution slash
 on:
   schedule:
     - cron: "0 */12 * * *"
@@ -8,12 +8,12 @@ on:
 permissions:
   contents: write
 jobs:
-  archery:
+  slash:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: python3 -m unittest discover -s tools -p 'test_*.py'
-      - run: python3 tools/archery.py ${{ github.repository_owner }} dist
+      - run: python3 tools/slash.py ${{ github.repository_owner }} dist
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: crazy-max/ghaction-github-pages@v4
