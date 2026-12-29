@@ -16,8 +16,8 @@ HEIGHT, PADDLE_Y, PADDLE = 200, 190, 72
 MAX_SECONDS, PAUSE = 600, 2
 LEVELS = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"]
 # empty day, four activity levels, ball and paddle
-THEMES = {"": ("#eff2f5", "#cfe3d5", "#9cc5aa", "#5f9a76", "#2f6b4a", "#1f2328"),
-          "-dark": ("#151b23", "#24402f", "#386348", "#558a69", "#86b597", "#f0f6fc")}
+THEMES = {"": ("#e6eaf1", "#b9dcf0", "#7dbde0", "#3d8fc0", "#1f5f8f", "#0d1222"),
+          "-dark": ("#161d33", "#234766", "#3a7da8", "#62b5e0", "#8fd8ff", "#ffd02b")}
 
 
 def fetch(user, token):
