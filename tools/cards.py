@@ -103,8 +103,8 @@ def arc(rng, x1, y1, x2, y2, swing, thick):
             below.append(f"{x:.1f} {y + half:.1f}")
         return "M" + "L".join(above + below[::-1]) + "Z"
 
-    main = [(x1, y1)] + jagged(x1, y1, x2, y2, swing, 4)
-    bx, by = main[rng.randint(5, 10)]
+    main = [(x1, y1)] + jagged(x1, y1, x2, y2, swing, 5)
+    bx, by = main[rng.randint(9, 20)]
     side = rng.choice((-1, 1))
     branch = [(bx, by)] + jagged(bx, by, bx + rng.uniform(30, 70), by + side * rng.uniform(22, 44), swing * .4, 3)
     return ribbon(main, thick, True) + ribbon(branch, thick * .7, False)
@@ -132,7 +132,7 @@ def banner():
     for i, language in enumerate(LANGUAGES):
         x = left - 2 + i * 60
         tiles += f'<path d="M{x + 8} 238H{x + 58}L{x + 50} 280H{x}Z" fill="{NAVY}"/>{language_logo(language, x + 15, 245, 28)}'
-    arcs = "".join(f'<path class="arc z{i}" d="{arc(rng, x1, edge(x1), x2, edge(x2), 34, 5)}"/>' for i, (x1, x2) in enumerate(((20, 470), (250, 800), (120, 640))))
+    arcs = "".join(f'<path class="arc z{i}" d="{arc(rng, x1, edge(x1), x2, edge(x2), 40, 8)}"/>' for i, (x1, x2) in enumerate(((20, 470), (250, 800), (120, 640))))
 
     def scene(paper, dot, ink):
         return (f'{paper}<g clip-path="url(#six)" stroke="{dot}"><use href="#screen"/></g><use href="#n" fill="{ink}"/>'
@@ -141,14 +141,14 @@ def banner():
     cut = f'transform="translate(-40 {edge(-40):.1f}) rotate({lean:.2f})"'
     return svg(828, height, f"""<style>
 .piece,.slash,.spark,.light,.bloom,.arc{{animation:5s linear infinite}}
-.piece{{animation-name:piece;transform:translate(-15px,6px)}}.slash{{animation-name:slash;transform:scale(0)}}
-.light{{animation-name:light}}.bloom{{animation-name:bloom;opacity:.35}}.spark{{opacity:0;animation-name:spark}}
+.piece{{animation-name:piece;transform:translate(-9px,6px)}}.slash{{animation-name:slash;transform:scale(0)}}
+.light{{animation-name:light}}.bloom{{animation-name:bloom;opacity:.2}}.spark{{opacity:0;animation-name:spark}}
 .arc{{opacity:0;animation-timing-function:steps(1)}}.z0{{animation-name:z0}}.z1{{animation-name:z1}}.z2{{animation-name:z2}}
 .m{{animation:m 1.250s ease-in-out infinite}}
-@keyframes piece{{0%,7.400%{{opacity:0;transform:none}}7.500%{{opacity:1;transform:none;animation-timing-function:cubic-bezier(.05,.9,.2,1)}}15%{{opacity:1;transform:translate(-13px,5px)}}70%{{opacity:1;transform:translate(-18px,8px);animation-timing-function:cubic-bezier(.55,0,.9,.55)}}81%{{opacity:1;transform:translate(-70px,330px) rotate(-7deg)}}81.100%,100%{{opacity:0;transform:none}}}}
+@keyframes piece{{0%,7.400%{{opacity:0;transform:none}}7.500%{{opacity:1;transform:none;animation-timing-function:cubic-bezier(.05,.9,.2,1)}}15%{{opacity:1;transform:translate(-7px,5px)}}70%{{opacity:1;transform:translate(-10px,8px);animation-timing-function:cubic-bezier(.55,0,.9,.55)}}81%{{opacity:1;transform:translate(-70px,330px) rotate(-7deg)}}81.100%,100%{{opacity:0;transform:none}}}}
 @keyframes slash{{0%,6%{{transform:scale(0,1)}}7.600%{{transform:scale(1)}}13%,100%{{transform:scale(1,0)}}}}
-@keyframes light{{0%,7.400%{{opacity:0}}7.500%,68%{{opacity:1}}72%,100%{{opacity:0}}}}
-@keyframes bloom{{0%,7%{{opacity:0}}8%{{opacity:1}}20%,68%{{opacity:.35}}74%,100%{{opacity:0}}}}
+@keyframes light{{0%,7.400%{{opacity:0}}7.500%,69%{{opacity:1}}70.500%,100%{{opacity:0}}}}
+@keyframes bloom{{0%,7%{{opacity:0}}8%{{opacity:1}}20%,68%{{opacity:.2}}74%,100%{{opacity:0}}}}
 @keyframes spark{{0%,7.300%{{opacity:0;transform:none}}7.400%{{opacity:1;transform:none;animation-timing-function:cubic-bezier(.1,.8,.3,1)}}19%{{opacity:1}}22%,100%{{opacity:0;transform:translateX(var(--d)) scaleX(.2)}}}}
 @keyframes z0{{0%{{opacity:0}}7.600%{{opacity:1}}9.200%{{opacity:0}}12.400%{{opacity:1}}13.600%{{opacity:0}}47%{{opacity:1}}48.200%{{opacity:0}}}}
 @keyframes z1{{0%{{opacity:0}}9.200%{{opacity:1}}10.800%{{opacity:0}}31%{{opacity:1}}32.200%{{opacity:0}}48.200%{{opacity:1}}49.400%{{opacity:0}}}}
@@ -167,7 +167,7 @@ def banner():
 <g clip-path="url(#plate)">{scene(f'<rect width="828" height="{height}" fill="url(#sky)"/>', "#3c7fb0", "#fff")}{bars(742, 252, 4, YELLOW)}
 <g {cut}><rect class="bloom" y="-34" width="920" height="60" fill="url(#soft)"/><rect class="light" y="-1" width="920" height="16" fill="url(#hot)"/></g>
 <g class="piece"><g clip-path="url(#below)">{scene(f'<rect x="-200" width="1200" height="{height + 60}" fill="{YELLOW}"/>', "#e3a900", NAVY)}{bars(742, 252, 4, NAVY)}</g></g>
-<g fill="#fff" stroke="{FROST}" stroke-width=".8">{arcs}</g>
+<g fill="#fff" stroke="{FROST}" stroke-width=".5">{arcs}</g>
 <g {cut}><g class="slash">{lens(920, 34, FROST, 'opacity=".5"')}{lens(920, 15, "#fff")}</g></g>
 {spark_field(rng, 26, lambda t: (t * 780 + 20, edge(t * 780 + 20)), lean)}{tiles}</g>""")
 
