@@ -59,7 +59,7 @@ def lens(length, thick, fill, extra=""):
     return f'<path d="M0 0Q{length * .62:.0f} {-thick} {length} 0Q{length * .62:.0f} {thick} 0 0Z" fill="{fill}" {extra}/>'
 
 
-def spark_field(rng, count, along, angle):
+def spark_field(rng, count, along, angle, colours):
     """Tapered streaks thrown off a cut; `along` maps 0..1 to a point on it."""
     out = ""
     for _ in range(count):
@@ -68,7 +68,7 @@ def spark_field(rng, count, along, angle):
         turn = angle + rng.choice((-1, 1)) * rng.uniform(12, 75)
         size, far = rng.uniform(9, 24), rng.uniform(40, 130)
         out += (f'<g transform="translate({x:.0f} {y:.0f}) rotate({turn:.0f})"><path class="spark" style="--d:{far:.0f}px;animation-delay:{at * .07:.3f}s" '
-                f'd="M0 0L{size * .8:.1f} {-size * .09:.1f}L{size:.1f} 0L{size * .8:.1f} {size * .09:.1f}Z" fill="{rng.choice((WHITE, FROST, YELLOW))}"/></g>')
+                f'd="M0 0L{size * .8:.1f} {-size * .09:.1f}L{size:.1f} 0L{size * .8:.1f} {size * .09:.1f}Z" fill="{rng.choice(colours)}"/></g>')
     return out
 
 
@@ -116,8 +116,8 @@ def bars(x, y, count, fill):
 
 
 def banner():
-    # One picture, cut twice. The first stroke paints everything below it yellow as it passes,
-    # the return stroke wipes that away again, so the last frame is the first one.
+    # One picture, cut twice: the first stroke lets the lower part slide aside over a line of light,
+    # the return stroke shuts it again, so the last frame is the first one.
     height, left, base, fall = 208, 34, 104, .1
     wide = width("name", NAME.upper())
     lean = math.degrees(math.atan(fall))
@@ -130,33 +130,31 @@ def banner():
     tiles = ""
     for i, language in enumerate(LANGUAGES):
         x = left - 2 + i * 54
-        tiles += f'<path d="M{x + 7} 155H{x + 52}L{x + 45} 190H{x}Z" fill="{NAVY}"/>{language_logo(language, x + 14, 160.5, 24)}'
+        tiles += f'<path d="M{x + 7} 155H{x + 52}L{x + 45} 190H{x}Z" fill="#1c2a4d"/>{language_logo(language, x + 14, 160.5, 24)}'
     arcs = "".join(f'<path class="arc z{i}" d="{arc(rng, x1, edge(x1), x2, edge(x2), 30, 6)}"/>' for i, (x1, x2) in enumerate(((20, 400), (260, 800), (100, 560))))
 
-    def scene(paper, dot, ink):
-        return (f'{paper}<g clip-path="url(#six)" stroke="{dot}"><use href="#screen"/></g><use href="#n" fill="{ink}"/>'
-                f'{text("intro", INTRO, left, 137, ink)}{bars(746, 164, 4, YELLOW if ink != NAVY else NAVY)}')
+    scene = (f'<rect x="-100" width="1040" height="{height + 20}" fill="url(#sky)"/><g clip-path="url(#six)" stroke="#3c7fb0"><use href="#screen"/></g>'
+             f'<use href="#n" fill="#fff"/>{text("intro", INTRO, left, 137, WHITE)}{bars(746, 164, 4, YELLOW)}')
 
     def stroke(name):
         return f'<g class="{name}">{lens(920, 26, FROST, 'opacity=".5"')}{lens(920, 11, "#fff")}</g>'
 
     def sparks(count, name):
-        return f'<g class="{name}">{spark_field(rng, count, lambda t: (t * 780 + 20, edge(t * 780 + 20)), lean)}</g>'
+        return f'<g class="{name}">{spark_field(rng, count, lambda t: (t * 780 + 20, edge(t * 780 + 20)), lean, (WHITE, FROST))}</g>'
 
     cut = f'transform="translate(-40 {edge(-40):.1f}) rotate({lean:.2f})"'
     back = f'transform="translate(875 {edge(875):.1f}) rotate({lean + 180:.2f})"'
     return svg(828, height, f"""<style>
-.wipe,.gold,.piece,.go,.come,.bloom,.arc,.spark{{animation:4s linear infinite}}
-.wipe{{animation-name:wipe}}.gold{{animation-name:gold}}.piece{{animation-name:piece;transform:translate(-6px,5px)}}
+.light,.piece,.go,.come,.bloom,.arc,.spark{{animation:4s linear infinite}}
+.light{{animation-name:light}}.piece{{animation-name:piece;transform:translate(-13px,5px)}}
 .go,.come{{transform:scale(0)}}.go{{animation-name:go}}.come{{animation-name:come}}.bloom{{animation-name:bloom;opacity:.2}}
 .spark{{opacity:0;animation-name:spark}}.two .spark{{animation-name:spark2}}
 .arc{{opacity:0;animation-timing-function:steps(1)}}.z0{{animation-name:z0}}.z1{{animation-name:z1}}.z2{{animation-name:z2}}
 .m{{animation:m 1s ease-in-out infinite}}
 @keyframes go{{0%,8%{{transform:scale(0,1)}}11%{{transform:scale(1)}}17%,100%{{transform:scale(1,0)}}}}
 @keyframes come{{0%,62%{{transform:scale(0,1)}}65%{{transform:scale(1)}}71%,100%{{transform:scale(1,0)}}}}
-@keyframes wipe{{0%,8%{{transform:translateX(-960px)}}11%,62%{{transform:none}}65%,100%{{transform:translateX(-960px)}}}}
-@keyframes gold{{0%,7.900%{{opacity:0}}8%,65%{{opacity:1}}65.100%,100%{{opacity:0}}}}
-@keyframes piece{{0%,10%{{transform:none;animation-timing-function:cubic-bezier(.05,.9,.2,1)}}18%{{transform:translate(-5px,4px)}}57%{{transform:translate(-7px,6px);animation-timing-function:cubic-bezier(.7,0,1,.6)}}61.500%,100%{{transform:none}}}}
+@keyframes light{{0%,8%{{transform:scaleX(0)}}11%,62%{{transform:none}}65%,100%{{transform:scaleX(0)}}}}
+@keyframes piece{{0%,9.500%{{transform:none;animation-timing-function:cubic-bezier(.05,.9,.2,1)}}18%{{transform:translate(-12px,4.500px)}}61%{{transform:translate(-16px,6px);animation-timing-function:cubic-bezier(.6,0,.9,.5)}}65%,100%{{transform:none}}}}
 @keyframes bloom{{0%,8%{{opacity:0}}11%{{opacity:.9}}22%,60%{{opacity:.2}}65%{{opacity:.9}}74%,100%{{opacity:0}}}}
 @keyframes spark{{0%,9.500%{{opacity:0;transform:none}}9.600%{{opacity:1;transform:none;animation-timing-function:cubic-bezier(.1,.8,.3,1)}}22%{{opacity:1}}25%,100%{{opacity:0;transform:translateX(var(--d)) scaleX(.2)}}}}
 @keyframes spark2{{0%,63.500%{{opacity:0;transform:none}}63.600%{{opacity:1;transform:none;animation-timing-function:cubic-bezier(.1,.8,.3,1)}}75%{{opacity:1}}78%,100%{{opacity:0;transform:translateX(var(--d)) scaleX(.2)}}}}
@@ -169,16 +167,14 @@ def banner():
 <path id="n" transform="translate({left} {base})" d="{LETTERS["name:" + NAME.upper()][1]}"/>
 <g id="screen" fill="none" stroke-linecap="round">{screen}</g>
 <clipPath id="six"><path transform="translate({834 - width("six", "06"):.1f} 209)" d="{LETTERS["six:06"][1]}"/></clipPath>
-<linearGradient id="sky" x2="1" y2=".6"><stop stop-color="#0b1020"/><stop offset=".5" stop-color="#101830"/><stop offset="1" stop-color="#15284d"/></linearGradient>
+<linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="800" y2="190"><stop stop-color="#0b1020"/><stop offset=".5" stop-color="#101830"/><stop offset="1" stop-color="#15284d"/></linearGradient>
 <linearGradient id="hot" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".3" stop-color="#d9f3ff"/><stop offset="1" stop-color="{FROST}"/></linearGradient>
 <linearGradient id="soft" x2="0" y2="1"><stop stop-color="{FROST}" stop-opacity="0"/><stop offset=".5" stop-color="{FROST}" stop-opacity=".6"/><stop offset="1" stop-color="{FROST}" stop-opacity="0"/></linearGradient>
 <clipPath id="plate"><path d="M0 0H828V{height - 20}L808 {height}H0Z"/></clipPath>
-<clipPath id="wipe"><path class="wipe" d="M-60 -20H900L850 {height + 20}H-110Z"/></clipPath>
 <clipPath id="below"><path d="M-100 {edge(-100):.1f}L940 {edge(940):.1f}V{height + 20}H-100Z"/></clipPath></defs>
-<g clip-path="url(#plate)">{scene(f'<rect width="828" height="{height}" fill="url(#sky)"/>', "#3c7fb0", "#fff")}
-<g {cut}><rect class="bloom" y="-26" width="920" height="46" fill="url(#soft)"/></g>
-<g class="gold" clip-path="url(#wipe)"><g {cut}><rect y="-1" width="920" height="13" fill="url(#hot)"/></g>
-<g class="piece"><g clip-path="url(#below)">{scene(f'<rect x="-100" width="1040" height="{height + 20}" fill="{YELLOW}"/>', "#e3a900", NAVY)}</g></g></g>
+<g clip-path="url(#plate)">{scene}
+<g {cut}><rect class="bloom" y="-26" width="920" height="46" fill="url(#soft)"/><rect class="light" y="-.5" width="920" height="13" fill="url(#hot)"/></g>
+<g class="piece"><g clip-path="url(#below)">{scene}</g></g>
 <g fill="#fff" stroke="{FROST}" stroke-width=".5">{arcs}</g>
 <g {cut}>{stroke("go")}</g><g {back}>{stroke("come")}</g>
 {sparks(20, "one")}{sparks(14, "two")}{tiles}</g>""")
