@@ -116,60 +116,72 @@ def bars(x, y, count, fill):
 
 
 def banner():
-    # One picture, cut once: everything below the cut flips to yellow, hangs, then drops away
-    # and the whole navy picture is standing behind it. That makes the loop seamless.
-    height, left, base, fall = 300, 34, 182, .155
+    # One picture, cut twice. The first stroke paints everything below it yellow as it passes,
+    # the return stroke wipes that away again, so the last frame is the first one.
+    height, left, base, fall = 208, 34, 104, .1
     wide = width("name", NAME.upper())
     lean = math.degrees(math.atan(fall))
 
     def edge(x):
-        return base - 48 + fall * (x - left - wide / 2)
+        return base - 35 + fall * (x - left - wide / 2)
 
     rng = random.Random(11)
-    six = 836 - width("six", "06")
-    screen = halftone(500, 0, 840, 300, 9, lambda x, y: .16 + .95 * ((x - 500) / 340 * .55 + (1 - y / 300) * .45) ** 1.5)
+    screen = halftone(570, 0, 840, 212, 8, lambda x, y: .16 + .95 * ((x - 570) / 270 * .55 + (1 - y / 212) * .45) ** 1.5)
     tiles = ""
     for i, language in enumerate(LANGUAGES):
-        x = left - 2 + i * 60
-        tiles += f'<path d="M{x + 8} 238H{x + 58}L{x + 50} 280H{x}Z" fill="{NAVY}"/>{language_logo(language, x + 15, 245, 28)}'
-    arcs = "".join(f'<path class="arc z{i}" d="{arc(rng, x1, edge(x1), x2, edge(x2), 40, 8)}"/>' for i, (x1, x2) in enumerate(((20, 470), (250, 800), (120, 640))))
+        x = left - 2 + i * 54
+        tiles += f'<path d="M{x + 7} 155H{x + 52}L{x + 45} 190H{x}Z" fill="{NAVY}"/>{language_logo(language, x + 14, 160.5, 24)}'
+    arcs = "".join(f'<path class="arc z{i}" d="{arc(rng, x1, edge(x1), x2, edge(x2), 30, 6)}"/>' for i, (x1, x2) in enumerate(((20, 400), (260, 800), (100, 560))))
 
     def scene(paper, dot, ink):
         return (f'{paper}<g clip-path="url(#six)" stroke="{dot}"><use href="#screen"/></g><use href="#n" fill="{ink}"/>'
-                f'{text("intro", INTRO, left, 219, ink)}')
+                f'{text("intro", INTRO, left, 137, ink)}{bars(746, 164, 4, YELLOW if ink != NAVY else NAVY)}')
+
+    def stroke(name):
+        return f'<g class="{name}">{lens(920, 26, FROST, 'opacity=".5"')}{lens(920, 11, "#fff")}</g>'
+
+    def sparks(count, name):
+        return f'<g class="{name}">{spark_field(rng, count, lambda t: (t * 780 + 20, edge(t * 780 + 20)), lean)}</g>'
 
     cut = f'transform="translate(-40 {edge(-40):.1f}) rotate({lean:.2f})"'
+    back = f'transform="translate(875 {edge(875):.1f}) rotate({lean + 180:.2f})"'
     return svg(828, height, f"""<style>
-.piece,.slash,.spark,.light,.bloom,.arc{{animation:5s linear infinite}}
-.piece{{animation-name:piece;transform:translate(-9px,6px)}}.slash{{animation-name:slash;transform:scale(0)}}
-.light{{animation-name:light}}.bloom{{animation-name:bloom;opacity:.2}}.spark{{opacity:0;animation-name:spark}}
+.wipe,.gold,.piece,.go,.come,.bloom,.arc,.spark{{animation:4s linear infinite}}
+.wipe{{animation-name:wipe}}.gold{{animation-name:gold}}.piece{{animation-name:piece;transform:translate(-6px,5px)}}
+.go,.come{{transform:scale(0)}}.go{{animation-name:go}}.come{{animation-name:come}}.bloom{{animation-name:bloom;opacity:.2}}
+.spark{{opacity:0;animation-name:spark}}.two .spark{{animation-name:spark2}}
 .arc{{opacity:0;animation-timing-function:steps(1)}}.z0{{animation-name:z0}}.z1{{animation-name:z1}}.z2{{animation-name:z2}}
-.m{{animation:m 1.250s ease-in-out infinite}}
-@keyframes piece{{0%,7.400%{{opacity:0;transform:none}}7.500%{{opacity:1;transform:none;animation-timing-function:cubic-bezier(.05,.9,.2,1)}}15%{{opacity:1;transform:translate(-7px,5px)}}70%{{opacity:1;transform:translate(-10px,8px);animation-timing-function:cubic-bezier(.55,0,.9,.55)}}81%{{opacity:1;transform:translate(-70px,330px) rotate(-7deg)}}81.100%,100%{{opacity:0;transform:none}}}}
-@keyframes slash{{0%,6%{{transform:scale(0,1)}}7.600%{{transform:scale(1)}}13%,100%{{transform:scale(1,0)}}}}
-@keyframes light{{0%,7.400%{{opacity:0}}7.500%,69%{{opacity:1}}70.500%,100%{{opacity:0}}}}
-@keyframes bloom{{0%,7%{{opacity:0}}8%{{opacity:1}}20%,68%{{opacity:.2}}74%,100%{{opacity:0}}}}
-@keyframes spark{{0%,7.300%{{opacity:0;transform:none}}7.400%{{opacity:1;transform:none;animation-timing-function:cubic-bezier(.1,.8,.3,1)}}19%{{opacity:1}}22%,100%{{opacity:0;transform:translateX(var(--d)) scaleX(.2)}}}}
-@keyframes z0{{0%{{opacity:0}}7.600%{{opacity:1}}9.200%{{opacity:0}}12.400%{{opacity:1}}13.600%{{opacity:0}}47%{{opacity:1}}48.200%{{opacity:0}}}}
-@keyframes z1{{0%{{opacity:0}}9.200%{{opacity:1}}10.800%{{opacity:0}}31%{{opacity:1}}32.200%{{opacity:0}}48.200%{{opacity:1}}49.400%{{opacity:0}}}}
-@keyframes z2{{0%{{opacity:0}}10.800%{{opacity:1}}12.400%{{opacity:0}}32.200%{{opacity:1}}33.400%{{opacity:0}}66%{{opacity:1}}67.500%{{opacity:0}}}}
+.m{{animation:m 1s ease-in-out infinite}}
+@keyframes go{{0%,8%{{transform:scale(0,1)}}11%{{transform:scale(1)}}17%,100%{{transform:scale(1,0)}}}}
+@keyframes come{{0%,62%{{transform:scale(0,1)}}65%{{transform:scale(1)}}71%,100%{{transform:scale(1,0)}}}}
+@keyframes wipe{{0%,8%{{transform:translateX(-960px)}}11%,62%{{transform:none}}65%,100%{{transform:translateX(-960px)}}}}
+@keyframes gold{{0%,7.900%{{opacity:0}}8%,65%{{opacity:1}}65.100%,100%{{opacity:0}}}}
+@keyframes piece{{0%,10%{{transform:none;animation-timing-function:cubic-bezier(.05,.9,.2,1)}}18%{{transform:translate(-5px,4px)}}57%{{transform:translate(-7px,6px);animation-timing-function:cubic-bezier(.7,0,1,.6)}}61.500%,100%{{transform:none}}}}
+@keyframes bloom{{0%,8%{{opacity:0}}11%{{opacity:.9}}22%,60%{{opacity:.2}}65%{{opacity:.9}}74%,100%{{opacity:0}}}}
+@keyframes spark{{0%,9.500%{{opacity:0;transform:none}}9.600%{{opacity:1;transform:none;animation-timing-function:cubic-bezier(.1,.8,.3,1)}}22%{{opacity:1}}25%,100%{{opacity:0;transform:translateX(var(--d)) scaleX(.2)}}}}
+@keyframes spark2{{0%,63.500%{{opacity:0;transform:none}}63.600%{{opacity:1;transform:none;animation-timing-function:cubic-bezier(.1,.8,.3,1)}}75%{{opacity:1}}78%,100%{{opacity:0;transform:translateX(var(--d)) scaleX(.2)}}}}
+@keyframes z0{{0%{{opacity:0}}11%{{opacity:1}}13%{{opacity:0}}17%{{opacity:1}}18.500%{{opacity:0}}48%{{opacity:1}}49.500%{{opacity:0}}}}
+@keyframes z1{{0%{{opacity:0}}13%{{opacity:1}}15%{{opacity:0}}34%{{opacity:1}}35.500%{{opacity:0}}65%{{opacity:1}}67%{{opacity:0}}}}
+@keyframes z2{{0%{{opacity:0}}15%{{opacity:1}}17%{{opacity:0}}35.500%{{opacity:1}}37%{{opacity:0}}67%{{opacity:1}}69%{{opacity:0}}}}
 @keyframes m{{0%,60%,100%{{opacity:.22}}25%{{opacity:1}}}}
 {STILL}
 </style><defs>
 <path id="n" transform="translate({left} {base})" d="{LETTERS["name:" + NAME.upper()][1]}"/>
 <g id="screen" fill="none" stroke-linecap="round">{screen}</g>
-<clipPath id="six"><path transform="translate({six:.1f} 288)" d="{LETTERS["six:06"][1]}"/></clipPath>
+<clipPath id="six"><path transform="translate({834 - width("six", "06"):.1f} 209)" d="{LETTERS["six:06"][1]}"/></clipPath>
 <linearGradient id="sky" x2="1" y2=".6"><stop stop-color="#0b1020"/><stop offset=".5" stop-color="#101830"/><stop offset="1" stop-color="#15284d"/></linearGradient>
 <linearGradient id="hot" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".3" stop-color="#d9f3ff"/><stop offset="1" stop-color="{FROST}"/></linearGradient>
 <linearGradient id="soft" x2="0" y2="1"><stop stop-color="{FROST}" stop-opacity="0"/><stop offset=".5" stop-color="{FROST}" stop-opacity=".6"/><stop offset="1" stop-color="{FROST}" stop-opacity="0"/></linearGradient>
-<clipPath id="plate"><path d="M0 0H828V{height - 24}L804 {height}H0Z"/></clipPath>
-<clipPath id="below"><path d="M-200 {edge(-200):.1f}L1000 {edge(1000):.1f}V{height + 60}H-200Z"/></clipPath></defs>
-<g clip-path="url(#plate)">{scene(f'<rect width="828" height="{height}" fill="url(#sky)"/>', "#3c7fb0", "#fff")}{bars(742, 252, 4, YELLOW)}
-<g {cut}><rect class="bloom" y="-34" width="920" height="60" fill="url(#soft)"/><rect class="light" y="-1" width="920" height="16" fill="url(#hot)"/></g>
-<g class="piece"><g clip-path="url(#below)">{scene(f'<rect x="-200" width="1200" height="{height + 60}" fill="{YELLOW}"/>', "#e3a900", NAVY)}{bars(742, 252, 4, NAVY)}</g></g>
+<clipPath id="plate"><path d="M0 0H828V{height - 20}L808 {height}H0Z"/></clipPath>
+<clipPath id="wipe"><path class="wipe" d="M-60 -20H900L850 {height + 20}H-110Z"/></clipPath>
+<clipPath id="below"><path d="M-100 {edge(-100):.1f}L940 {edge(940):.1f}V{height + 20}H-100Z"/></clipPath></defs>
+<g clip-path="url(#plate)">{scene(f'<rect width="828" height="{height}" fill="url(#sky)"/>', "#3c7fb0", "#fff")}
+<g {cut}><rect class="bloom" y="-26" width="920" height="46" fill="url(#soft)"/></g>
+<g class="gold" clip-path="url(#wipe)"><g {cut}><rect y="-1" width="920" height="13" fill="url(#hot)"/></g>
+<g class="piece"><g clip-path="url(#below)">{scene(f'<rect x="-100" width="1040" height="{height + 20}" fill="{YELLOW}"/>', "#e3a900", NAVY)}</g></g></g>
 <g fill="#fff" stroke="{FROST}" stroke-width=".5">{arcs}</g>
-<g {cut}><g class="slash">{lens(920, 34, FROST, 'opacity=".5"')}{lens(920, 15, "#fff")}</g></g>
-{spark_field(rng, 26, lambda t: (t * 780 + 20, edge(t * 780 + 20)), lean)}{tiles}</g>""")
+<g {cut}>{stroke("go")}</g><g {back}>{stroke("come")}</g>
+{sparks(20, "one")}{sparks(14, "two")}{tiles}</g>""")
 
 
 def heading(words):
