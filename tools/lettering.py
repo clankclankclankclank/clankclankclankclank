@@ -11,7 +11,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from cards import CARDS, HEADINGS, INTRO, MORE, NAME, TERMINAL
+from cards import CARDS, CODE, HEADINGS, INTRO, MORE, NAME, PROFILE, SMALL, TERMINAL, TRAFFIC
 
 glyph, display, body, mono = sys.argv[1:]
 letters = {}
@@ -34,6 +34,17 @@ for _, name, lines, _ in CARDS:
     add("title", name, display, 800, 100, 33, .3)
     for line in lines:
         add("line", line, body, 500, 100, 15, 0)
-for words, _ in TERMINAL:
+add("big", PROFILE[0], display, 800, 100, 66, 0)
+for line in PROFILE[1]:
+    add("intro", line, body, 500, 100, 19, 0)
+add("more", PROFILE[2], display, 800, 100, 21, .3)
+add("title", TRAFFIC[0], display, 800, 100, 33, .3)
+for line in TRAFFIC[1]:
+    add("line", line, body, 500, 100, 15, 0)
+for words in SMALL:
+    add("small", words, body, 500, 100, 12, 0)
+for words, _ in CODE:
+    add("code", words.strip(), mono, 500, 100, 8.5, 0)
+for words in TERMINAL:
     add("mono", words, mono, 600, 100, 11, -.2)
 Path("tools/lettering.json").write_text(json.dumps(letters, indent=0))
